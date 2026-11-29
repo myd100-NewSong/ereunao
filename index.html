@@ -32,9 +32,6 @@
             --accent-soft: #eff6ff;
             --accent-text: #1d4ed8;
             --highlight: #fef08a;
-            --ai-accent: #7c3aed;
-            --ai-soft: #f5f3ff;
-            --ai-text: #6d28d9;
             --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
             --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
             --shadow-lg: 0 10px 30px rgba(0,0,0,0.08);
@@ -53,9 +50,6 @@
                 --accent-soft: rgba(59, 130, 246, 0.15);
                 --accent-text: #93c5fd;
                 --highlight: rgba(253, 224, 71, 0.25);
-                --ai-accent: #8b5cf6;
-                --ai-soft: rgba(139, 92, 246, 0.16);
-                --ai-text: #c4b5fd;
                 --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
                 --shadow-md: 0 4px 16px rgba(0,0,0,0.3);
                 --shadow-lg: 0 10px 30px rgba(0,0,0,0.4);
@@ -295,8 +289,6 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 6px;
             margin-bottom: 10px;
         }
 
@@ -323,24 +315,6 @@
             color: var(--text-primary);
             word-break: keep-all;
             letter-spacing: -0.2px;
-        }
-
-        .v-line {
-            border-radius: 4px;
-            transition: background-color 0.3s ease;
-            scroll-margin-top: 90px;
-        }
-
-        @keyframes vPulse {
-            0%, 100% { background: var(--highlight); box-shadow: 0 0 0 2px var(--highlight); }
-            50% { background: transparent; box-shadow: 0 0 0 0 transparent; }
-        }
-
-        .v-line.v-flash {
-            background: var(--highlight);
-            padding: 2px 4px;
-            box-shadow: 0 0 0 2px var(--highlight);
-            animation: vPulse 0.65s ease-in-out 2;
         }
 
         .hero-guide {
@@ -375,7 +349,7 @@
             pointer-events: none;
             transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
             transform: translateY(12px);
-            z-index: 120;
+            z-index: 100;
         }
 
         #toast.show {
@@ -419,17 +393,15 @@
             background: var(--accent-soft);
         }
 
-        .card-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-        .section-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+        .card-actions { display: flex; align-items: center; gap: 6px; }
+        .section-row { display: flex; justify-content: space-between; align-items: center; }
         .cmt-btn { font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-text); cursor: pointer; text-transform: none; letter-spacing: 0; }
-        .ai-btn { font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; border: 1px solid var(--ai-accent); background: var(--ai-soft); color: var(--ai-text); cursor: pointer; text-transform: none; letter-spacing: 0; }
-        .ai-btn:hover { opacity: 0.9; }
         .cmt-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; align-items: flex-end; justify-content: center; z-index: 90; }
         .cmt-overlay.show { display: flex; }
         .cmt-sheet { width: 100%; max-width: 650px; max-height: 85vh; background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px 20px 0 0; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; padding-bottom: env(safe-area-inset-bottom, 0px); }
-        .cmt-head { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 16px 18px 8px; gap: 8px; }
+        .cmt-head { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 16px 18px 8px; }
         .cmt-title { font-size: 1.05rem; font-weight: 800; color: var(--accent); }
-        .cmt-close { width: 30px; height: 30px; border-radius: 50%; border: none; background: var(--border); color: var(--text-secondary); cursor: pointer; flex-shrink: 0; }
+        .cmt-close { width: 30px; height: 30px; border-radius: 50%; border: none; background: var(--border); color: var(--text-secondary); cursor: pointer; }
         .cmt-tabs { flex: 0 0 auto; display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden; padding: 4px 18px 10px; -webkit-overflow-scrolling: touch; }
         .cmt-tab { flex: 0 0 auto; line-height: 1.3; font-size: 0.8rem; font-weight: 600; padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); cursor: pointer; white-space: nowrap; }
         .cmt-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -443,39 +415,6 @@
         .cmt-foot-btn { flex: 1; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); font-size: 0.88rem; font-weight: 700; cursor: pointer; }
         .cmt-foot-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
         .cmt-note { flex: 0 0 auto; text-align: center; font-size: 0.7rem; color: var(--text-muted); padding: 4px 18px 10px; }
-
-        /* AI 흐름 & 키워드 분석 시트 전용 스타일 */
-        .ai-head-actions { display: flex; align-items: center; gap: 6px; }
-        .ai-key-pill { font-size: 0.74rem; font-weight: 700; padding: 5px 10px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); cursor: pointer; }
-        .ai-title { color: var(--ai-text); }
-        .ai-foot-btn.primary { background: var(--ai-accent); border-color: var(--ai-accent); color: #fff; }
-        .ai-sec { margin-bottom: 16px; }
-        .ai-sec-label { font-size: 0.78rem; font-weight: 800; color: var(--ai-text); margin-bottom: 6px; display: flex; align-items: center; gap: 5px; }
-        .ai-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 0.94rem; line-height: 1.62; color: var(--text-primary); }
-        .ai-ctx-row { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); font-size: 0.88rem; color: var(--text-secondary); }
-        .ai-ctx-row strong { color: var(--text-primary); }
-        .ai-flow-item { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
-        .ai-flow-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
-        .ai-flow-title { font-weight: 800; font-size: 0.92rem; color: var(--text-primary); }
-        .ai-v-chip { font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 14px; border: 1px solid var(--ai-accent); background: var(--ai-soft); color: var(--ai-text); cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-        .ai-flow-desc { font-size: 0.89rem; line-height: 1.55; color: var(--text-secondary); }
-        .ai-flow-conn { text-align: center; font-size: 0.76rem; font-weight: 700; color: var(--ai-text); margin: -2px 0 6px; opacity: 0.85; }
-        .ai-kw-list { display: flex; flex-direction: column; gap: 8px; }
-        .ai-kw-item { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
-        .ai-kw-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 3px; }
-        .ai-kw-word { font-weight: 800; font-size: 0.93rem; color: var(--text-primary); }
-        .ai-kw-mean { font-size: 0.88rem; line-height: 1.52; color: var(--text-secondary); }
-        .ai-setup { padding: 8px 4px; }
-        .ai-setup h3 { font-size: 1rem; margin-bottom: 6px; color: var(--text-primary); }
-        .ai-setup p, .ai-setup li { font-size: 0.86rem; line-height: 1.58; color: var(--text-secondary); }
-        .ai-setup ol { padding-left: 18px; margin: 6px 0 12px; }
-        .ai-setup a { color: var(--accent); font-weight: 700; }
-        .ai-field-label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); margin: 10px 0 4px; }
-        .ai-key-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text-primary); font-size: 0.92rem; }
-        .ai-warn { margin: 10px 0 12px; padding: 9px 11px; border-radius: 10px; background: var(--accent-soft); color: var(--text-secondary); font-size: 0.78rem; line-height: 1.5; }
-        .ai-key-actions { display: flex; gap: 8px; margin-top: 4px; }
-        .ai-save-btn { flex: 1; padding: 10px; border-radius: 10px; border: none; background: var(--ai-accent); color: #fff; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
-        .ai-del-btn { padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); font-weight: 700; font-size: 0.86rem; cursor: pointer; }
 
         .input-wrap { position: relative; flex: 1; display: flex; min-width: 0; }
         .ghost { position: absolute; left: 0; top: 0; bottom: 0; display: flex; align-items: center; white-space: pre; pointer-events: none; overflow: hidden; max-width: 100%; }
@@ -525,7 +464,6 @@
             
             <div class="version-switcher">
                 <button class="v-btn active" id="btn-nkrv" onclick="switchVersion('nkrv')">개역개정</button>
-                <button class="v-btn" id="btn-krv" onclick="switchVersion('krv')">개역한글</button>
                 <button class="v-btn" id="btn-easy" onclick="switchVersion('easy')">쉬운</button>
                 <button class="v-btn" id="btn-nksv" onclick="switchVersion('nksv')">새번역</button>
                 <button class="v-btn" id="btn-bareun" onclick="switchVersion('bareun')">바른</button>
@@ -539,7 +477,7 @@
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                 </div>
                 <div class="input-wrap">
-                    <input type="text" id="query" lang="ko" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="(예: 요5:19-29, 롬3:21-26, 은혜)" autofocus autocomplete="off">
+                    <input type="text" id="query" lang="ko" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="(예: 창1:1, 창1.1, 창1:1-, 은혜)" autofocus autocomplete="off">
                     <div id="ghost" class="ghost" aria-hidden="true"><span id="ghost-typed"></span><span id="ghost-tail"></span></div>
                 </div>
                 <button id="clear-btn" class="clear-btn" title="지우기 (Esc)" aria-label="입력 지우기">✕</button>
@@ -551,7 +489,7 @@
                 <button type="button" id="compare-btn" class="compare-btn" onclick="toggleCompare()">📚 역본 비교 ON</button>
                 <button type="button" id="hist-btn" class="compare-btn" onclick="toggleHist()">🕘 히스토리</button>
             </div>
-            <div class="version-badge">1.3.1</div>
+            <div class="version-badge">1.2.8</div>
         </div>
         <div id="hist-panel" class="hist-panel"></div>
 
@@ -572,32 +510,13 @@
         </div>
     </div>
 
-    <!-- AI 흐름 & 키워드 분석 시트 -->
-    <div id="ai-overlay" class="cmt-overlay" onclick="closeAiPanel()">
-        <div class="cmt-sheet" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="AI 흐름 및 키워드 분석">
-            <div class="cmt-head">
-                <div class="cmt-title ai-title" id="ai-title">✨ 흐름 & 키워드</div>
-                <div class="ai-head-actions">
-                    <button type="button" class="ai-key-pill" onclick="showAiKeySetup()">⚙️ 설정</button>
-                    <button type="button" class="cmt-close" onclick="closeAiPanel()" aria-label="닫기">✕</button>
-                </div>
-            </div>
-            <div class="cmt-body" id="ai-body"></div>
-            <div class="cmt-foot" id="ai-foot" style="display:none;">
-                <button type="button" id="ai-copy" class="cmt-foot-btn ai-foot-btn primary" onclick="copyAiResult()">📋 요약 전체 복사</button>
-                <button type="button" id="ai-refresh" class="cmt-foot-btn" onclick="refreshAiPanel()">🔄 다시 분석</button>
-            </div>
-            <div class="cmt-note">Gemini AI 분석 · API 키는 이 기기 브라우저에 저장됩니다 (암호화되지 않음)</div>
-        </div>
-    </div>
-
     <div id="toast">✅ 복사되었습니다!</div>
 
     <script>
         const BOOK_MAP = {"창": "창세기", "출": "출애굽기", "레": "레위기", "민": "민수기", "신": "신명기", "수": "여호수아", "삿": "사사기", "룻": "룻기", "삼상": "사무엘상", "삼하": "사무엘하", "왕상": "열왕기상", "왕하": "열왕기하", "대상": "역대상", "대하": "역대하", "스": "에스라", "느": "느헤미야", "에": "에스더", "욥": "욥기", "시": "시편", "잠": "잠언", "전": "전도서", "아": "아가", "사": "이사야", "렘": "예레미야", "애": "예레미야애가", "겔": "에스겔", "단": "다니엘", "호": "호세아", "욜": "요엘", "암": "아모스", "옵": "오바댜", "욘": "요나", "미": "미가", "나": "나훔", "합": "하박국", "습": "스바냐", "학": "학개", "슥": "스가랴", "말": "말라기", "마": "마태복음", "막": "마가복음", "눅": "누가복음", "요": "요한복음", "행": "사도행전", "롬": "로마서", "고전": "고린도전서", "고후": "고린도후서", "갈": "갈라디아서", "엡": "에베소서", "빌": "빌립보서", "골": "골로새서", "살전": "데살로니가전서", "살후": "데살로니가후서", "딤전": "디모데전서", "딤후": "디모데후서", "딛": "디도서", "몬": "빌레몬서", "히": "히브리서", "약": "야고보서", "벧전": "베드로전서", "벧후": "베드로후서", "요일": "요한일서", "요이": "요한이서", "요삼": "요한삼서", "유": "유다서", "계": "요한계시록"};
         const REVERSE_BOOK_MAP = Object.fromEntries(Object.entries(BOOK_MAP).map(([k, v]) => [v, k]));
         let BIBLE = [];
-        const KEY_IDX = { nkrv: 3, krv: 4, easy: 5, nksv: 6, bareun: 7 };
+        const KEY_IDX = { nkrv: 3, easy: 5, nksv: 6, bareun: 7 };
         const loaded = {};
         let metaP = null;
 
@@ -637,7 +556,6 @@
 
         const VER_CONFIG = {
             'nkrv': { name: '개역개정', idx: 3 },
-            'krv': { name: '개역한글', idx: 4 },
             'easy': { name: '쉬운성경', idx: 5 },
             'nksv': { name: '새번역', idx: 6 },
             'bareun': { name: '바른성경', idx: 7 }
@@ -720,7 +638,7 @@
             toast.textContent = text;
             toast.classList.add('show');
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 1600);
         }
 
         /* ---------- 복사 ---------- */
@@ -777,7 +695,6 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 if (histPanel.style.display === 'block') closeHist();
-                else if (aiOverlay.classList.contains('show')) closeAiPanel();
                 else if (cmtOverlay.classList.contains('show')) closeCommentary();
                 else clearSearch();
             }
@@ -857,11 +774,7 @@
             const refTitle = `${fullName} ${chapter}:${startV}${startV !== endV ? '-' + endV : ''}`;
             const multi = startV !== endV;
             const textFor = (idx) => found.filter(f => f[idx]).map(f => (multi ? `${f[2]}절. ${f[idx]}` : f[idx])).join('\n') || '(이 역본에는 해당 절이 없습니다)';
-            const versesHtml = (idx) => {
-                const rows = found.filter(f => f[idx]);
-                if (!rows.length) return escapeHtml('(이 역본에는 해당 절이 없습니다)');
-                return rows.map(f => `<span class="v-line" data-v="${f[2]}">${multi ? `${f[2]}절. ` : ''}${escapeHtml(f[idx])}</span>`).join('<br>');
-            };
+            const bodyHtml = (t) => escapeHtml(t).replace(/\n/g, '<br>');
 
             if (compareMode) {
                 renderedCards = cmpKeys().map(k => ({ ref: refTitle, text: textFor(VER_CONFIG[k].idx), ver: k, book: targetBook, chapter, v1: startV, v2: endV }));
@@ -869,7 +782,7 @@
 
                 statsEl.innerHTML = `<span>📚 역본 비교</span><span>카드를 누르면 해당 역본 복사</span>`;
 
-                let html = `<div class="section-header section-row"><span>📖 ${escapeHtml(refTitle)}</span><span class="card-actions"><button type="button" class="ai-btn" onclick="openAiPanel(0)">✨ 흐름·키워드</button><button type="button" class="cmt-btn" onclick="openCommentary(0)">📖 주석 보기</button></span></div>`;
+                let html = `<div class="section-header section-row"><span>📖 ${escapeHtml(refTitle)}</span><button type="button" class="cmt-btn" onclick="openCommentary(0)">📖 주석 보기</button></div>`;
                 renderedCards.forEach((c, i) => {
                     const isCur = c.ver === currentVersion;
                     html += `
@@ -878,7 +791,7 @@
                                 <span class="card-ref">${VER_CONFIG[c.ver].name}</span>
                                 <span class="copy-pill">복사</span>
                             </div>
-                            <div class="card-body">${versesHtml(VER_CONFIG[c.ver].idx)}</div>
+                            <div class="card-body">${bodyHtml(c.text)}</div>
                         </div>
                     `;
                 });
@@ -895,9 +808,9 @@
                 <div class="hero-card" onclick="copyByIndex(0)">
                     <div class="card-top">
                         <span class="card-ref">[${escapeHtml(refTitle)}]</span>
-                        <span class="card-actions"><button type="button" class="ai-btn" onclick="event.stopPropagation(); openAiPanel(0)">✨ 흐름·키워드</button><button type="button" class="cmt-btn" onclick="event.stopPropagation(); openCommentary(0)">📖 주석</button><span class="copy-pill">${verLabel} 복사</span></span>
+                        <span class="card-actions"><button type="button" class="cmt-btn" onclick="event.stopPropagation(); openCommentary(0)">📖 주석</button><span class="copy-pill">${verLabel} 복사</span></span>
                     </div>
-                    <div class="card-body">${versesHtml(vIndex)}</div>
+                    <div class="card-body">${bodyHtml(text)}</div>
                     <div class="hero-guide">👉 본문 확인 후 카드를 누르면 [${verLabel}] 본문이 복사됩니다.</div>
                 </div>
             `;
@@ -975,7 +888,7 @@
                     <div class="card" id="card-${idx}" onclick="copyByIndex(${idx})">
                         <div class="card-top">
                             <span class="card-ref"><span class="card-no">${start + idx + 1}.</span>${escapeHtml(ref)}</span>
-                            <span class="card-actions"><button type="button" class="ai-btn" onclick="event.stopPropagation(); openAiPanel(${idx})">✨ 흐름</button><button type="button" class="cmt-btn" onclick="event.stopPropagation(); openCommentary(${idx})">📖 주석</button><span class="copy-pill">${verLabel}</span></span>
+                            <span class="card-actions"><button type="button" class="cmt-btn" onclick="event.stopPropagation(); openCommentary(${idx})">📖 주석</button><span class="copy-pill">${verLabel}</span></span>
                         </div>
                         <div class="card-body">${highlightHtml(item[vIndex], kw.keywords)}</div>
                     </div>
@@ -1279,401 +1192,6 @@
 
         cmtCopyBtn.addEventListener('click', copyCommentary);
         cmtWholeBtn.addEventListener('click', toggleCmtWhole);
-
-
-        /* ---------- ✨ AI 흐름 & 키워드 분석 ---------- */
-
-        const AI_KEY_STORAGE = 'ereunao.geminiKey';
-        const AI_MODEL_STORAGE = 'ereunao.geminiModel';
-        const AI_FALLBACK_STORAGE = 'ereunao.geminiFallback';
-        const AI_CACHE_STORAGE = 'ereunao.aiCache';
-        const AI_PROMPT_VER = 'v2';
-        const DEFAULT_AI_MODEL = 'gemini-2.5-flash';
-
-        const aiOverlay = document.getElementById('ai-overlay');
-        const aiTitle = document.getElementById('ai-title');
-        const aiBody = document.getElementById('ai-body');
-        const aiFoot = document.getElementById('ai-foot');
-
-        let aiCard = null;
-        let aiCardIdx = -1;
-        let aiToken = 0;
-        let aiCurrentData = null;
-        let aiCache = {};
-        try { aiCache = JSON.parse(localStorage.getItem(AI_CACHE_STORAGE) || '{}') || {}; } catch (e) { aiCache = {}; }
-
-        function getAiKey() {
-            try { return (localStorage.getItem(AI_KEY_STORAGE) || '').trim(); } catch (e) { return ''; }
-        }
-        function getAiModel() {
-            try { return (localStorage.getItem(AI_MODEL_STORAGE) || '').trim() || DEFAULT_AI_MODEL; } catch (e) { return DEFAULT_AI_MODEL; }
-        }
-        function getAiFallback() {
-            try { return (localStorage.getItem(AI_FALLBACK_STORAGE) || '').trim(); } catch (e) { return ''; }
-        }
-
-        function saveAiCache(cacheKey, data) {
-            aiCache[cacheKey] = data;
-            const keys = Object.keys(aiCache);
-            if (keys.length > 25) delete aiCache[keys[0]];
-            try { localStorage.setItem(AI_CACHE_STORAGE, JSON.stringify(aiCache)); } catch (e) {}
-        }
-
-        function openAiPanel(i) {
-            const c = renderedCards[i];
-            if (!c) return;
-            aiCard = c;
-            aiCardIdx = i;
-            aiTitle.textContent = `✨ ${c.ref} · 흐름 & 키워드`;
-            aiOverlay.classList.add('show');
-            document.documentElement.style.overflow = 'hidden';
-
-            if (!getAiKey()) {
-                showAiKeySetup();
-                return;
-            }
-            runAiAnalysis(false);
-        }
-
-        function closeAiPanel() {
-            aiOverlay.classList.remove('show');
-            document.documentElement.style.overflow = '';
-            aiToken++;
-        }
-
-        function refreshAiPanel() {
-            if (!aiCard) return;
-            if (!getAiKey()) { showAiKeySetup(); return; }
-            runAiAnalysis(true);
-        }
-
-        function showAiKeySetup() {
-            aiFoot.style.display = 'none';
-            const curKey = getAiKey();
-            const curModel = getAiModel();
-            const curFallback = getAiFallback();
-            aiBody.innerHTML = `
-                <div class="ai-setup">
-                    <h3>🔑 Gemini API 및 모델 설정</h3>
-                    <p>키와 모델명을 입력하면 이 기기에 저장되어 본문의 맥락과 키워드를 바로 분석할 수 있습니다.</p>
-                    <ol>
-                        <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>에서 무료 <strong>API 키 만들기</strong></li>
-                        <li>아래에 키와 사용하실 Gemini 모델명을 입력해 주세요.</li>
-                    </ol>
-                    <label class="ai-field-label" for="ai-key-input">Gemini API 키</label>
-                    <input type="password" id="ai-key-input" class="ai-key-input" placeholder="AIza... 로 시작하는 API 키" value="${escapeHtml(curKey)}">
-                    
-                    <label class="ai-field-label" for="ai-model-input">기본 모델 이름 (구글 정책 변경 시 직접 수정 가능)</label>
-                    <input type="text" id="ai-model-input" class="ai-key-input" placeholder="${DEFAULT_AI_MODEL}" value="${escapeHtml(curModel)}">
-
-                    <label class="ai-field-label" for="ai-fallback-input">예비 모델 이름 (선택 · 혼잡 오류 시 자동 전환)</label>
-                    <input type="text" id="ai-fallback-input" class="ai-key-input" placeholder="비워두면 기본 모델로만 재시도" value="${escapeHtml(curFallback)}">
-
-                    <div class="ai-warn">
-                        ⚠️ <strong>보안 안내:</strong> API 키는 이 기기 브라우저에 암호화 없이 그대로 저장됩니다. 같은 GitHub 주소의 다른 웹페이지나 확장 프로그램이 읽을 수 있으므로 반드시 <strong>무료 키</strong>만 사용하시고, 노출이 의심되면 키를 삭제 후 재발급하세요.
-                    </div>
-                    <div class="ai-key-actions">
-                        <button type="button" class="ai-save-btn" onclick="saveAiSettings()">저장하고 분석하기</button>
-                        ${curKey ? '<button type="button" class="ai-del-btn" onclick="deleteAiKey()">키 삭제</button>' : ''}
-                    </div>
-                </div>
-            `;
-        }
-
-        function saveAiSettings() {
-            const keyEl = document.getElementById('ai-key-input');
-            const modelEl = document.getElementById('ai-model-input');
-            const fbEl = document.getElementById('ai-fallback-input');
-            const keyVal = keyEl ? keyEl.value.trim() : '';
-            const modelVal = (modelEl ? modelEl.value.trim() : '') || DEFAULT_AI_MODEL;
-            const fbVal = fbEl ? fbEl.value.trim() : '';
-
-            if (!keyVal) { showToast('⚠️ API 키를 입력해 주세요'); return; }
-            try {
-                localStorage.setItem(AI_KEY_STORAGE, keyVal);
-                localStorage.setItem(AI_MODEL_STORAGE, modelVal);
-                localStorage.setItem(AI_FALLBACK_STORAGE, fbVal);
-            } catch (e) {}
-            showToast('✅ 설정이 이 기기에 저장되었습니다');
-            if (aiCard) runAiAnalysis(false);
-        }
-
-        function deleteAiKey() {
-            try { localStorage.removeItem(AI_KEY_STORAGE); } catch (e) {}
-            showToast('🗑️ API 키가 삭제되었습니다');
-            showAiKeySetup();
-        }
-
-        function sleep(ms) {
-            return new Promise(resolve => setTimeout(resolve, ms));
-        }
-
-        async function callGeminiOnce(model, apiKey, payload) {
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-            const res = await fetch(url, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'x-goog-api-key': apiKey
-                },
-                body: JSON.stringify(payload)
-            });
-            let json = null;
-            try { json = await res.json(); } catch (e) {}
-            if (!res.ok) {
-                const msg = (json && json.error && json.error.message) || ('HTTP ' + res.status);
-                const err = new Error(msg);
-                err.status = res.status;
-                throw err;
-            }
-            const rawText = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0] && json.candidates[0].content.parts[0].text;
-            if (!rawText) throw new Error('응답이 비어 있습니다.');
-            return JSON.parse(rawText);
-        }
-
-        async function callGeminiRobust(apiKey, payload, token, refTitle) {
-            const primary = getAiModel();
-            const fallback = getAiFallback();
-            const isRetryable = (err) => !err.status || [429, 500, 502, 503, 504].includes(err.status);
-
-            const delays = [0, 2000, 3500];
-            let lastErr = null;
-
-            for (let attempt = 0; attempt < delays.length; attempt++) {
-                if (token !== aiToken) return null;
-                if (delays[attempt] > 0) {
-                    aiBody.innerHTML = `<div class="cmt-msg">⏳ 서버 요청이 몰려 잠시 후 다시 시도합니다… (${attempt + 1}/${delays.length})<br><small>${escapeHtml(primary)}</small></div>`;
-                    await sleep(delays[attempt]);
-                    if (token !== aiToken) return null;
-                }
-                try {
-                    return await callGeminiOnce(primary, apiKey, payload);
-                } catch (err) {
-                    lastErr = err;
-                    if (!isRetryable(err)) break;
-                }
-            }
-
-            if (fallback && fallback !== primary && token === aiToken) {
-                aiBody.innerHTML = `<div class="cmt-msg">⏳ 예비 모델(<strong>${escapeHtml(fallback)}</strong>)로 전환해 분석 중입니다…</div>`;
-                return await callGeminiOnce(fallback, apiKey, payload);
-            }
-
-            throw lastErr;
-        }
-
-        async function runAiAnalysis(forceRefresh) {
-            const c = aiCard;
-            if (!c) return;
-            const apiKey = getAiKey();
-            if (!apiKey) { showAiKeySetup(); return; }
-
-            const isSingle = c.v1 === c.v2;
-            const cacheKey = `${AI_PROMPT_VER}|${c.book}|${c.chapter}|${c.v1}|${c.v2}`;
-
-            if (!forceRefresh && aiCache[cacheKey]) {
-                aiCurrentData = aiCache[cacheKey];
-                renderAiResult(aiCurrentData);
-                return;
-            }
-
-            const token = ++aiToken;
-            aiFoot.style.display = 'none';
-            aiCurrentData = null;
-            aiBody.innerHTML = `<div class="cmt-msg">⏳ <strong>${escapeHtml(c.ref)}</strong>의 앞뒤 문맥과<br>핵심 흐름·키워드를 분석하고 있습니다…</div>`;
-
-            try {
-                await ensureVersions(['nkrv', 'nksv']);
-                if (token !== aiToken) return;
-
-                const preStart = Math.max(1, c.v1 - (isSingle ? 6 : 10));
-                const postEnd = isSingle ? c.v2 + 5 : c.v2;
-
-                const preRows = BIBLE.filter(r => r[0] === c.book && r[1] === c.chapter && r[2] >= preStart && r[2] < c.v1);
-                const targetRows = BIBLE.filter(r => r[0] === c.book && r[1] === c.chapter && r[2] >= c.v1 && r[2] <= c.v2);
-                const postRows = isSingle ? BIBLE.filter(r => r[0] === c.book && r[1] === c.chapter && r[2] > c.v2 && r[2] <= postEnd) : [];
-
-                const fmt = (rows, idx) => rows.map(r => `${r[2]}절: ${r[idx] || ''}`).join('\n');
-
-                const promptText = `당신은 성경신학 박사입니다.
-아래 성경 본문의 앞뒤 문맥과 논리 구조를 파악하여, 스마트폰 화면에서 10초 만에 읽히도록 군더더기 없이 핵심만 JSON으로 분석하세요.
-
-[분석 대상]: ${c.ref}
-${preRows.length ? `\n[직전 문맥 (개역개정)]\n${fmt(preRows, 3)}` : ''}
-\n[본문 - 개역개정]\n${fmt(targetRows, 3)}
-\n[본문 - 새번역 (논리 참고)]\n${fmt(targetRows, 6)}
-${postRows.length ? `\n[직후 문맥 (개역개정)]\n${fmt(postRows, 3)}` : ''}
-
-[작성 규칙]
-1. 억지스러운 영해나 비약을 피하고, 철저히 앞뒤 문맥과 성경 본문의 논리적 연결(접속사, 사건의 원인, 대조)에 근거해 분석하세요.
-2. context: 바로 앞 구절이나 사건에서 어떤 질문·갈등·배경이 있었기에 이 말씀이 나오게 되었는지 1~2줄 요약.
-3. bigIdea: 이 본문이 전하는 단 하나의 핵심 주제를 1~2줄 요약.
-4. flow: 본문을 2~4개의 의미 단위로 나누어 흐름을 제시. ${isSingle ? '단일 절이 검색된 경우 함께 제공된 앞뒤 문맥을 포함해 흐름을 잡아주세요.' : ''} range는 "19-20절" 형식, v1과 v2는 시작/끝 절 숫자(정수), title은 짧은 소제목, summary는 1줄 요약, connector는 다음 단락으로 이어지는 논리 접속사(예: "그러므로", "그 결과", "나아가", 마지막 단계는 "").
-5. keywords: 문맥상 결정적인 핵심 키워드 3~5개. word는 키워드(원어는 꼭 필요할 때만 괄호로 1~2단어), verse는 해당 절 번호(정수), meaning은 1줄 문맥적 의미.`;
-
-                const payload = {
-                    contents: [{ parts: [{ text: promptText }] }],
-                    generationConfig: {
-                        temperature: 0.2,
-                        responseMimeType: 'application/json',
-                        responseSchema: {
-                            type: 'OBJECT',
-                            properties: {
-                                context: { type: 'STRING' },
-                                bigIdea: { type: 'STRING' },
-                                flow: {
-                                    type: 'ARRAY',
-                                    items: {
-                                        type: 'OBJECT',
-                                        properties: {
-                                            range: { type: 'STRING' },
-                                            v1: { type: 'INTEGER' },
-                                            v2: { type: 'INTEGER' },
-                                            title: { type: 'STRING' },
-                                            summary: { type: 'STRING' },
-                                            connector: { type: 'STRING' }
-                                        },
-                                        required: ['range', 'v1', 'v2', 'title', 'summary']
-                                    }
-                                },
-                                keywords: {
-                                    type: 'ARRAY',
-                                    items: {
-                                        type: 'OBJECT',
-                                        properties: {
-                                            word: { type: 'STRING' },
-                                            verse: { type: 'INTEGER' },
-                                            meaning: { type: 'STRING' }
-                                        },
-                                        required: ['word', 'verse', 'meaning']
-                                    }
-                                }
-                            },
-                            required: ['context', 'bigIdea', 'flow', 'keywords']
-                        }
-                    }
-                };
-
-                const parsed = await callGeminiRobust(apiKey, payload, token, c.ref);
-                if (!parsed || token !== aiToken) return;
-
-                aiCurrentData = parsed;
-                saveAiCache(cacheKey, parsed);
-                renderAiResult(parsed);
-            } catch (err) {
-                if (token !== aiToken) return;
-                const box = document.createElement('div');
-                box.className = 'cmt-msg';
-                box.innerHTML = `⚠️ 분석 중 오류가 발생했습니다.<br><small>${escapeHtml(err.message || '')}</small><br><small>모델명 오류라면 오른쪽 위 ⚙️ 설정에서 모델 이름을 변경해 보세요.</small>`;
-                const retry = document.createElement('button');
-                retry.type = 'button';
-                retry.className = 'cmt-retry';
-                retry.textContent = '다시 시도';
-                retry.onclick = () => runAiAnalysis(true);
-                box.appendChild(retry);
-                aiBody.innerHTML = '';
-                aiBody.appendChild(box);
-            }
-        }
-
-        function renderAiResult(d) {
-            const flowHtml = (d.flow || []).map((f, idx, arr) => `
-                <div class="ai-flow-item">
-                    <div class="ai-flow-top">
-                        <span class="ai-flow-title">${escapeHtml(f.title)}</span>
-                        <button type="button" class="ai-v-chip" onclick="jumpToVerse(${Number(f.v1)}, ${Number(f.v2)})">${escapeHtml(f.range)} ↗</button>
-                    </div>
-                    <div class="ai-flow-desc">${escapeHtml(f.summary)}</div>
-                </div>
-                ${idx < arr.length - 1 ? `<div class="ai-flow-conn">⬇ ${escapeHtml(f.connector || '이어서')}</div>` : ''}
-            `).join('');
-
-            const kwHtml = (d.keywords || []).map(k => `
-                <div class="ai-kw-item">
-                    <div class="ai-kw-top">
-                        <span class="ai-kw-word">${escapeHtml(k.word)}</span>
-                        <button type="button" class="ai-v-chip" onclick="jumpToVerse(${Number(k.verse)}, ${Number(k.verse)})">${Number(k.verse)}절 ↗</button>
-                    </div>
-                    <div class="ai-kw-mean">${escapeHtml(k.meaning)}</div>
-                </div>
-            `).join('');
-
-            aiBody.innerHTML = `
-                <div class="ai-sec">
-                    <div class="ai-sec-label">📌 한 줄 맥락 &amp; 주제</div>
-                    <div class="ai-box">
-                        <div class="ai-ctx-row"><strong>왜 이 말씀인가?</strong> ${escapeHtml(d.context)}</div>
-                        <div><strong>핵심 주제:</strong> ${escapeHtml(d.bigIdea)}</div>
-                    </div>
-                </div>
-                <div class="ai-sec">
-                    <div class="ai-sec-label">🧭 본문의 논리 흐름 (절 터치 시 본문 이동)</div>
-                    ${flowHtml}
-                </div>
-                <div class="ai-sec">
-                    <div class="ai-sec-label">🔑 핵심 키워드 &amp; 해당 구절</div>
-                    <div class="ai-kw-list">${kwHtml}</div>
-                </div>
-            `;
-            aiBody.scrollTop = 0;
-            aiFoot.style.display = 'flex';
-        }
-
-        function jumpToVerse(v1, v2) {
-            const c = aiCard;
-            closeAiPanel();
-            const lines = document.querySelectorAll('.v-line');
-            if (lines.length > 0) {
-                lines.forEach(el => el.classList.remove('v-flash'));
-                let firstHit = null;
-                lines.forEach(el => {
-                    const vn = parseInt(el.dataset.v, 10);
-                    if (vn >= v1 && vn <= v2) {
-                        void el.offsetWidth;
-                        el.classList.add('v-flash');
-                        if (!firstHit) firstHit = el;
-                    }
-                });
-                if (firstHit) {
-                    firstHit.scrollIntoView({ block: 'center', behavior: 'smooth' });
-                    showToast(`📍 ${v1}${v2 > v1 ? '-' + v2 : ''}절 강조 (다시 보려면 '흐름·키워드' 클릭)`);
-                    return;
-                }
-            }
-            if (c) {
-                input.value = `${c.book}${c.chapter}:${v1}${v2 > v1 ? '-' + v2 : ''}`;
-                search();
-                showToast(`📖 ${BOOK_MAP[c.book]} ${c.chapter}:${v1}${v2 > v1 ? '-' + v2 : ''}절로 이동`);
-            }
-        }
-
-        function copyAiResult() {
-            if (!aiCurrentData || !aiCard) { showToast('복사할 분석 내용이 없습니다'); return; }
-            const d = aiCurrentData;
-            const out = [
-                `[${aiCard.ref} · 흐름 & 키워드 분석]`,
-                ``,
-                `📌 맥락: ${d.context}`,
-                `💡 핵심 주제: ${d.bigIdea}`,
-                ``,
-                `🧭 논리 흐름`,
-                ...(d.flow || []).map(f => `- [${f.range}] ${f.title}: ${f.summary}`),
-                ``,
-                `🔑 핵심 키워드`,
-                ...(d.keywords || []).map(k => `- ${k.word} (${k.verse}절): ${k.meaning}`)
-            ].join('\n');
-
-            const done = () => showToast('✅ 분석 요약 복사 완료!');
-            const fail = () => {
-                if (fallbackCopy(out)) done();
-                else showToast('⚠️ 복사에 실패했습니다');
-            };
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(out).then(done).catch(fail);
-            } else {
-                fail();
-            }
-        }
 
 
         const CMP = ['nkrv', 'easy', 'nksv'];
