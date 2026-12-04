@@ -980,6 +980,23 @@
             });
         }
 
+        // 주석 탭에서 숨길 주석 (이름이나 아이디에 아래 글자가 들어 있으면 목록에서 뺌)
+        // 다시 보이게 하려면 해당 줄을 지우면 됩니다.
+        const CMT_HIDDEN = [
+            'jamieson',                      // Jamieson-Fausset-Brown Bible Commentary
+            'tyndale',                       // Tyndale Open Study Notes
+            'illustrated new testament',     // Illustrated New Testament
+            'dutch states',                  // Annotations to the Dutch States Translation
+            'family bible notes',            // Family Bible Notes
+            'geneva',                        // Geneva Bible Translation Notes
+            'ansorg',                        // Matthias Ansorg's Commentary
+            'tischendorf'                    // Tischendorf's Spurious Passages of the GNT
+        ];
+        function isHiddenCommentary(c) {
+            const s = ((c.name || '') + ' ' + (c.id || '')).toLowerCase();
+            return CMT_HIDDEN.some(k => s.includes(k));
+        }
+
         function loadCommentaryList() {
             if (!cmtListPromise) {
                 cmtListPromise = fetchJson(HELLOAO + 'available_commentaries.json').then(data => {
@@ -992,6 +1009,7 @@
                     const list = arr
                         .filter(c => c && c.id)
                         .map(c => ({ id: c.id, name: c.englishName || c.name || c.commonName || c.shortName || c.id }))
+                        .filter(c => !isHiddenCommentary(c))
                         .sort((a, b) => rank(a.id) - rank(b.id));
                     if (list.length === 0) throw new Error('empty list');
                     cmtList = list;
