@@ -489,7 +489,7 @@
                 <button type="button" id="compare-btn" class="compare-btn" onclick="toggleCompare()">📚 역본 비교 ON</button>
                 <button type="button" id="hist-btn" class="compare-btn" onclick="toggleHist()">🕘 히스토리</button>
             </div>
-            <div class="version-badge">1.2.8</div>
+            <div class="version-badge">1.2.9</div>
         </div>
         <div id="hist-panel" class="hist-panel"></div>
 
@@ -506,7 +506,7 @@
                 <button type="button" id="cmt-copy" class="cmt-foot-btn primary">📋 복사</button>
                 <button type="button" id="cmt-whole" class="cmt-foot-btn">이 장 전체 보기</button>
             </div>
-            <div class="cmt-note">영어 원문 · 공개 자료(AO Lab Free Use Bible API)</div>
+            <div class="cmt-note" id="cmt-note">영어 원문 · 공개 자료(AO Lab Free Use Bible API)</div>
         </div>
     </div>
 
@@ -982,6 +982,7 @@
 
         // 주석 탭에서 숨길 주석 (이름이나 아이디에 아래 글자가 들어 있으면 목록에서 뺌)
         // 다시 보이게 하려면 해당 줄을 지우면 됩니다.
+        let cmtHiddenCount = 0;
         const CMT_HIDDEN = [
             'jamieson',                      // Jamieson-Fausset-Brown Bible Commentary
             'tyndale',                       // Tyndale Open Study Notes
@@ -993,7 +994,7 @@
             'tischendorf'                    // Tischendorf's Spurious Passages of the GNT
         ];
         function isHiddenCommentary(c) {
-            const s = ((c.name || '') + ' ' + (c.id || '')).toLowerCase();
+            const s = [c.name, c.englishName, c.commonName, c.shortName, c.id].filter(Boolean).join(' ').toLowerCase();
             return CMT_HIDDEN.some(k => s.includes(k));
         }
 
@@ -1006,11 +1007,12 @@
                         const i = order.findIndex(k => id.toLowerCase().includes(k));
                         return i === -1 ? 99 : i;
                     };
-                    const list = arr
-                        .filter(c => c && c.id)
-                        .map(c => ({ id: c.id, name: c.englishName || c.name || c.commonName || c.shortName || c.id }))
+                    const valid = arr.filter(c => c && c.id);
+                    const list = valid
                         .filter(c => !isHiddenCommentary(c))
+                        .map(c => ({ id: c.id, name: c.englishName || c.name || c.commonName || c.shortName || c.id }))
                         .sort((a, b) => rank(a.id) - rank(b.id));
+                    cmtHiddenCount = valid.length - list.length;
                     if (list.length === 0) throw new Error('empty list');
                     cmtList = list;
                     return list;
@@ -1113,6 +1115,8 @@
         }
 
         function renderCmtTabs(list) {
+            const note = document.getElementById('cmt-note');
+            if (note) note.textContent = `영어 원문 · 공개 자료 · 주석 ${list.length}개 표시 (${cmtHiddenCount}개 숨김)`;
             cmtTabs.innerHTML = '';
             list.forEach(c => {
                 const b = document.createElement('button');
