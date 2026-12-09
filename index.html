@@ -331,7 +331,6 @@
             }
         }
         .audio-btn:hover { background: #d1fae5; }
-        .audio-btn:disabled { opacity: 0.5; cursor: wait; }
 
         .card-body {
             font-size: 1.02rem;
@@ -719,54 +718,17 @@
         }
 
         // ==========================================
-        // 🎙️ MP3 생성 연동 함수 (파이썬 툴 호출)
+        // 🎙️ MP3 스튜디오로 구절 넘겨서 새 탭 열기
         // ==========================================
-        async function createAudioByIndex(i) {
+        function createAudioByIndex(i) {
             const c = renderedCards[i];
             if (!c) return;
 
-            const btn = document.getElementById(`abtn-${i}`);
-            if (btn) {
-                btn.disabled = true;
-                btn.textContent = "⏳ 변환 중...";
-            }
-            showToast(`🎙️ [${c.ref}] MP3 변환 중...`);
-
-            try {
-                const fullBook = BOOK_MAP[c.book] || c.book;
-                const response = await fetch("http://localhost:7860/api/generate-range-mp3", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        book: fullBook,
-                        ch: c.chapter,
-                        v1: c.v1,
-                        v2: c.v2,
-                        version: c.ver,
-                        voice: "M2"
-                    })
-                });
-
-                if (!response.ok) throw new Error("서버 변환 응답 실패");
-
-                const blob = await response.blob();
-                const url = window.URL.createObjectURL(blob);
-                const a = document.createElement("a");
-                a.href = url;
-                const rangeStr = (c.v1 === c.v2) ? `${c.v1}절` : `${c.v1}-${c.v2}절`;
-                a.download = `${fullBook}_${c.chapter}장_${rangeStr}_${c.ver}.mp3`;
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                showToast(`✅ [${c.ref}] MP3 다운로드 완료!`);
-            } catch (err) {
-                alert("MP3 스튜디오 프로그램이 켜져 있는지 확인해 주세요.\n(맥: run.command / 윈도우: run.bat)");
-            } finally {
-                if (btn) {
-                    btn.disabled = false;
-                    btn.textContent = "🎙️ MP3";
-                }
-            }
+            const fullBook = BOOK_MAP[c.book] || c.book;
+            const targetUrl = `http://localhost:7860/?ver=${c.ver}&sb=${encodeURIComponent(fullBook)}&sc=${c.chapter}`;
+            
+            showToast(`🎙️ [${c.ref}] MP3 스튜디오로 이동합니다...`);
+            window.open(targetUrl, '_blank');
         }
 
         /* ---------- 검색 ---------- */
@@ -1365,7 +1327,7 @@
         const CMP = ['nkrv', 'easy', 'nksv'];
         function cmpKeys() { return [currentVersion, ...CMP.filter(k => k !== currentVersion)]; }
 
-        /* ---------- "요5:1-" 입력 시 마지막 절 안내 ---------- */
+        /* ---------- "요5:1-" 입력 시 마지막 절 번호 안내 ---------- */
         const ghostEl = document.getElementById('ghost');
         const ghostTyped = document.getElementById('ghost-typed');
         const ghostTail = document.getElementById('ghost-tail');
@@ -1426,7 +1388,7 @@
         ghostTail.addEventListener('click', () => { acceptGhost(); input.focus(); });
         ensureVersions(['nkrv']).then(updateGhost).catch(() => {});
 
-        /* ---------- 히스토리 ---------- */
+        /* ---------- 히스토리 (오늘 검색 최대 10개) ---------- */
         const HIST_KEY = 'ereunao.history';
         const HIST_MAX = 10;
         const histPanel = document.getElementById('hist-panel');
@@ -1507,7 +1469,7 @@
             closeHist();
         });
 
-        /* ---------- 영문 자판 한글 변환 ---------- */
+        /* ---------- 영문 자판으로 입력해도 한글로 변환 (ckd → 창) ---------- */
         const KEY2JAMO = {
             q:'ㅂ',w:'ㅈ',e:'ㄷ',r:'ㄱ',t:'ㅅ',y:'ㅛ',u:'ㅕ',i:'ㅑ',o:'ㅐ',p:'ㅔ',
             a:'ㅁ',s:'ㄴ',d:'ㅇ',f:'ㄹ',g:'ㅎ',h:'ㅗ',j:'ㅓ',k:'ㅏ',l:'ㅣ',
@@ -1552,11 +1514,11 @@
                     if (cho < 0) { cho = H_CHO.indexOf(j); }
                     else if (jung < 0) { flush(); cho = H_CHO.indexOf(j); }
                     else if (jong === 0) {
-                        const ji = H_JONG[jong];
+                        const ji = H_JONG.indexOf(j);
                         if (ji > 0) jong = ji; else { flush(); cho = H_CHO.indexOf(j); }
                     } else {
                         const comb = C_COMBO[H_JONG[jong] + j];
-                        if (comb) jung = H_JONG.indexOf(comb);
+                        if (comb) jong = H_JONG.indexOf(comb);
                         else { flush(); cho = H_CHO.indexOf(j); }
                     }
                 }
