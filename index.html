@@ -309,6 +309,30 @@
             transition: all 0.15s ease;
         }
 
+        /* 🎙️ MP3 생성 버튼 */
+        .audio-btn {
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid #10b981;
+            background: #ecfdf5;
+            color: #059669;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+        @media (prefers-color-scheme: dark) {
+            .audio-btn {
+                background: rgba(16, 185, 129, 0.15);
+                border-color: #059669;
+                color: #6ee7b7;
+            }
+        }
+        .audio-btn:hover { background: #d1fae5; }
+        .audio-btn:disabled { opacity: 0.5; cursor: wait; }
+
         .card-body {
             font-size: 1.02rem;
             line-height: 1.72;
@@ -496,7 +520,7 @@
                 <button type="button" id="compare-btn" class="compare-btn" onclick="toggleCompare()">📚 역본 비교 ON</button>
                 <button type="button" id="hist-btn" class="compare-btn" onclick="toggleHist()">🕘 히스토리</button>
             </div>
-            <div class="version-badge">1.3.0</div>
+            <div class="version-badge">1.3.1</div>
         </div>
         <div id="hist-panel" class="hist-panel"></div>
 
@@ -694,6 +718,57 @@
             if (c) copyVerse(c.ref, c.text, c.ver);
         }
 
+        // ==========================================
+        // 🎙️ MP3 생성 연동 함수 (파이썬 툴 호출)
+        // ==========================================
+        async function createAudioByIndex(i) {
+            const c = renderedCards[i];
+            if (!c) return;
+
+            const btn = document.getElementById(`abtn-${i}`);
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = "⏳ 변환 중...";
+            }
+            showToast(`🎙️ [${c.ref}] MP3 변환 중...`);
+
+            try {
+                const fullBook = BOOK_MAP[c.book] || c.book;
+                const response = await fetch("http://localhost:7860/api/generate-range-mp3", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        book: fullBook,
+                        ch: c.chapter,
+                        v1: c.v1,
+                        v2: c.v2,
+                        version: c.ver,
+                        voice: "M2"
+                    })
+                });
+
+                if (!response.ok) throw new Error("서버 변환 응답 실패");
+
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                const rangeStr = (c.v1 === c.v2) ? `${c.v1}절` : `${c.v1}-${c.v2}절`;
+                a.download = `${fullBook}_${c.chapter}장_${rangeStr}_${c.ver}.mp3`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                showToast(`✅ [${c.ref}] MP3 다운로드 완료!`);
+            } catch (err) {
+                alert("MP3 스튜디오 프로그램이 켜져 있는지 확인해 주세요.\n(맥: run.command / 윈도우: run.bat)");
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = "🎙️ MP3";
+                }
+            }
+        }
+
         /* ---------- 검색 ---------- */
 
         function clearSearch() {
@@ -805,7 +880,10 @@
                         <div class="card${isCur ? ' current' : ''}" id="card-${i}" onclick="copyByIndex(${i})">
                             <div class="card-top">
                                 <span class="card-ref">${VER_CONFIG[c.ver].name}</span>
-                                <span class="copy-pill">복사</span>
+                                <div class="card-actions">
+                                    <button type="button" class="audio-btn" id="abtn-${i}" onclick="event.stopPropagation(); createAudioByIndex(${i})">🎙️ MP3</button>
+                                    <span class="copy-pill">복사</span>
+                                </div>
                             </div>
                             <div class="card-body">${bodyHtml(c.text)}</div>
                         </div>
@@ -824,7 +902,11 @@
                 <div class="hero-card" onclick="copyByIndex(0)">
                     <div class="card-top">
                         <span class="card-ref">[${escapeHtml(refTitle)}]</span>
-                        <span class="card-actions"><button type="button" class="cmt-btn" onclick="event.stopPropagation(); openCommentary(0)">📖 주석</button><span class="copy-pill">${verLabel} 복사</span></span>
+                        <span class="card-actions">
+                            <button type="button" class="cmt-btn" onclick="event.stopPropagation(); openCommentary(0)">📖 주석</button>
+                            <button type="button" class="audio-btn" id="abtn-0" onclick="event.stopPropagation(); createAudioByIndex(0)">🎙️ MP3</button>
+                            <span class="copy-pill">${verLabel} 복사</span>
+                        </span>
                     </div>
                     <div class="card-body">${bodyHtml(text)}</div>
                     <div class="hero-guide">👉 본문 확인 후 카드를 누르면 [${verLabel}] 본문이 복사됩니다.</div>
@@ -904,7 +986,11 @@
                     <div class="card" id="card-${idx}" onclick="copyByIndex(${idx})">
                         <div class="card-top">
                             <span class="card-ref"><span class="card-no">${start + idx + 1}.</span>${escapeHtml(ref)}</span>
-                            <span class="card-actions"><button type="button" class="cmt-btn" onclick="event.stopPropagation(); openCommentary(${idx})">📖 주석</button><span class="copy-pill">${verLabel}</span></span>
+                            <span class="card-actions">
+                                <button type="button" class="cmt-btn" onclick="event.stopPropagation(); openCommentary(${idx})">📖 주석</button>
+                                <button type="button" class="audio-btn" id="abtn-${idx}" onclick="event.stopPropagation(); createAudioByIndex(${idx})">🎙️ MP3</button>
+                                <span class="copy-pill">${verLabel}</span>
+                            </span>
                         </div>
                         <div class="card-body">${highlightHtml(item[vIndex], kw.keywords)}</div>
                     </div>
@@ -996,17 +1082,13 @@
             });
         }
 
-        // 주석 탭에서 숨길 주석 (이름이나 아이디에 아래 글자가 들어 있으면 목록에서 뺌)
-        // 다시 보이게 하려면 해당 줄을 지우면 됩니다.
         let cmtHiddenCount = 0;
         let cmtFallbackAll = false;
-        // 주석 탭에 보일 주석 (이름이나 아이디에 아래 글자가 들어 있는 것만 보임, 이 순서대로 정렬)
-        // 바꾸려면 이 목록의 줄을 고치세요. 한 줄 안의 글자는 같은 주석의 다른 표기입니다.
         const CMT_SHOW = [
-            ['matthew henry', 'matthew-henry'],   // Matthew Henry
-            ['calvin'],                           // John Calvin
-            ['gill'],                             // John Gill
-            ['keil']                              // Keil & Delitzsch (구약 전용)
+            ['matthew henry', 'matthew-henry'],
+            ['calvin'],
+            ['gill'],
+            ['keil']
         ];
         function cmtKey(c) {
             return [c.name, c.englishName, c.commonName, c.shortName, c.id].filter(Boolean).join(' ').toLowerCase();
@@ -1022,7 +1104,7 @@
                     const arr = Array.isArray(data) ? data : (data.commentaries || []);
                     const valid = arr.filter(c => c && c.id);
                     let picked = valid.filter(c => cmtGroup(c) !== -1);
-                    cmtFallbackAll = picked.length === 0;      // 고른 주석을 하나도 못 찾으면 전체를 보여 줌(빈 화면 방지)
+                    cmtFallbackAll = picked.length === 0;
                     if (cmtFallbackAll) picked = valid;
                     const list = picked
                         .slice()
@@ -1222,7 +1304,7 @@
             }
         }
 
-        /* ---------- 번역용 복사 (API 없이 Gemini·ChatGPT 등에 붙여넣어 번역) ---------- */
+        /* ---------- 번역용 복사 ---------- */
         const TRANSLATE_PROMPT = `당신은 영어로 된 성경 주석을 한국어로 옮기는 전문 번역가입니다. 아래 [원문]은 19세기 이전의 영어 주석이며, 설교를 준비하는 목회자가 읽습니다. 다음 규칙에 따라 번역하세요.
 
 [문체 목표]
@@ -1280,11 +1362,10 @@
         cmtCopyBtn.addEventListener('click', copyCommentary);
         cmtWholeBtn.addEventListener('click', toggleCmtWhole);
 
-
         const CMP = ['nkrv', 'easy', 'nksv'];
         function cmpKeys() { return [currentVersion, ...CMP.filter(k => k !== currentVersion)]; }
 
-        /* ---------- "요5:1-" 입력 시 마지막 절 번호를 희미하게 안내 ---------- */
+        /* ---------- "요5:1-" 입력 시 마지막 절 안내 ---------- */
         const ghostEl = document.getElementById('ghost');
         const ghostTyped = document.getElementById('ghost-typed');
         const ghostTail = document.getElementById('ghost-tail');
@@ -1345,7 +1426,7 @@
         ghostTail.addEventListener('click', () => { acceptGhost(); input.focus(); });
         ensureVersions(['nkrv']).then(updateGhost).catch(() => {});
 
-        /* ---------- 히스토리 (오늘 검색 최대 10개) ---------- */
+        /* ---------- 히스토리 ---------- */
         const HIST_KEY = 'ereunao.history';
         const HIST_MAX = 10;
         const histPanel = document.getElementById('hist-panel');
@@ -1426,7 +1507,7 @@
             closeHist();
         });
 
-        /* ---------- 영문 자판으로 입력해도 한글로 변환 (ckd → 창) ---------- */
+        /* ---------- 영문 자판 한글 변환 ---------- */
         const KEY2JAMO = {
             q:'ㅂ',w:'ㅈ',e:'ㄷ',r:'ㄱ',t:'ㅅ',y:'ㅛ',u:'ㅕ',i:'ㅑ',o:'ㅐ',p:'ㅔ',
             a:'ㅁ',s:'ㄴ',d:'ㅇ',f:'ㄹ',g:'ㅎ',h:'ㅗ',j:'ㅓ',k:'ㅏ',l:'ㅣ',
@@ -1471,11 +1552,11 @@
                     if (cho < 0) { cho = H_CHO.indexOf(j); }
                     else if (jung < 0) { flush(); cho = H_CHO.indexOf(j); }
                     else if (jong === 0) {
-                        const ji = H_JONG.indexOf(j);
+                        const ji = H_JONG[jong];
                         if (ji > 0) jong = ji; else { flush(); cho = H_CHO.indexOf(j); }
                     } else {
                         const comb = C_COMBO[H_JONG[jong] + j];
-                        if (comb) jong = H_JONG.indexOf(comb);
+                        if (comb) jung = H_JONG.indexOf(comb);
                         else { flush(); cho = H_CHO.indexOf(j); }
                     }
                 }
@@ -1500,8 +1581,6 @@
                 updateGhost();
             }
         }, true);
-
-        /* ---------- 이전에 설치된 서비스 워커/캐시 정리 ---------- */
 
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.getRegistrations()
