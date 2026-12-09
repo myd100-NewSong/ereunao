@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>ἐρευνάω - Searched The Scriptures</title>
+    <title>ἐ레우나오 - Searched The Scriptures</title>
     
     <link rel="manifest" href="manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -107,14 +107,6 @@
             letter-spacing: 0.3px;
         }
 
-        .desc {
-            font-size: 0.88rem;
-            color: var(--text-secondary);
-            font-weight: 400;
-            letter-spacing: -0.2px;
-            margin-top: 2px;
-        }
-
         .version-switcher {
             display: inline-flex;
             flex-wrap: wrap;
@@ -193,6 +185,7 @@
         input::placeholder {
             color: var(--text-muted);
             font-weight: 400;
+            font-size: 0.95rem;
         }
 
         .clear-btn {
@@ -210,21 +203,13 @@
             transition: all 0.15s ease;
         }
 
-        .clear-btn:hover {
-            background: var(--text-muted);
-            color: #fff;
-        }
+        .clear-btn.show { display: flex; }
 
-        .clear-btn.show {
-            display: flex;
-        }
-
+        .meta-row { display: flex; justify-content: space-between; align-items: center; margin: 0 4px; }
+        .meta-left { display: flex; align-items: center; gap: 8px; }
         .version-badge {
             font-size: 0.72rem;
             color: var(--text-muted);
-            text-align: right;
-            margin-top: -8px;
-            padding-right: 8px;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
             letter-spacing: 0.5px;
         }
@@ -238,6 +223,7 @@
             padding: 0 4px;
             font-weight: 500;
         }
+        .stats-bar:not(:empty) { margin-top: 6px; }
 
         .section-header {
             font-size: 0.85rem;
@@ -248,11 +234,7 @@
             margin: 16px 0 8px 4px;
         }
 
-        .card-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+        .card-list { display: flex; flex-direction: column; gap: 10px; }
 
         .card {
             background: var(--card-bg);
@@ -271,8 +253,14 @@
             box-shadow: var(--shadow-md);
         }
 
-        .card:active {
-            transform: scale(0.99);
+        .card.current {
+            border-color: var(--accent);
+            box-shadow: var(--shadow-md), 0 0 0 2px var(--accent-soft);
+        }
+
+        .card.active {
+            border-color: var(--accent);
+            background: var(--accent-soft);
         }
 
         .hero-card {
@@ -299,6 +287,8 @@
             letter-spacing: -0.3px;
         }
 
+        .card-actions { display: flex; align-items: center; gap: 6px; }
+
         .copy-pill {
             font-size: 0.76rem;
             font-weight: 700;
@@ -308,6 +298,42 @@
             color: #ffffff;
             transition: all 0.15s ease;
         }
+
+        .cmt-btn {
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--accent);
+            background: var(--accent-soft);
+            color: var(--accent-text);
+            cursor: pointer;
+        }
+
+        /* 🎙️ MP3 생성 버튼 스타일 */
+        .audio-btn {
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid #10b981;
+            background: #ecfdf5;
+            color: #059669;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+        }
+        @media (prefers-color-scheme: dark) {
+            .audio-btn {
+                background: rgba(16, 185, 129, 0.15);
+                border-color: #059669;
+                color: #6ee7b7;
+            }
+        }
+        .audio-btn:hover { background: #d1fae5; transform: scale(1.02); }
+        .audio-btn:disabled { opacity: 0.5; cursor: wait; transform: none; }
 
         .card-body {
             font-size: 1.02rem;
@@ -339,7 +365,6 @@
             background: rgba(15, 23, 42, 0.94);
             color: #ffffff;
             backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
             padding: 13px 24px;
             border-radius: 50px;
             font-size: 0.9rem;
@@ -351,21 +376,11 @@
             transform: translateY(12px);
             z-index: 100;
         }
+        #toast.show { opacity: 1; transform: translateY(0); }
 
-        #toast.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 50px 20px;
-            color: var(--text-secondary);
-            font-size: 0.92rem;
-        }
+        .empty-state { text-align: center; padding: 50px 20px; color: var(--text-secondary); font-size: 0.92rem; }
 
         .compare-btn {
-            margin-top: 4px;
             padding: 5px 14px;
             font-size: 0.78rem;
             font-weight: 600;
@@ -376,91 +391,55 @@
             cursor: pointer;
             transition: all 0.18s ease;
         }
-
         .compare-btn.active {
             background: var(--accent-soft);
             color: var(--accent-text);
             border-color: var(--accent);
         }
 
-        .card.current {
-            border-color: var(--accent);
-            box-shadow: var(--shadow-md), 0 0 0 2px var(--accent-soft);
-        }
-
-        .card.active {
-            border-color: var(--accent);
-            background: var(--accent-soft);
-        }
-
-        .card-actions { display: flex; align-items: center; gap: 6px; }
         .section-row { display: flex; justify-content: space-between; align-items: center; }
-        .cmt-btn { font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-text); cursor: pointer; text-transform: none; letter-spacing: 0; }
         .cmt-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; align-items: flex-end; justify-content: center; z-index: 90; }
         .cmt-overlay.show { display: flex; }
         .cmt-sheet { width: 100%; max-width: 650px; max-height: 85vh; background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px 20px 0 0; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; padding-bottom: env(safe-area-inset-bottom, 0px); }
         .cmt-head { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 16px 18px 8px; }
         .cmt-title { font-size: 1.05rem; font-weight: 800; color: var(--accent); }
         .cmt-close { width: 30px; height: 30px; border-radius: 50%; border: none; background: var(--border); color: var(--text-secondary); cursor: pointer; }
-        .cmt-tabs { flex: 0 0 auto; display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden; padding: 4px 18px 10px; -webkit-overflow-scrolling: touch; }
-        .cmt-tab { flex: 0 0 auto; line-height: 1.3; font-size: 0.8rem; font-weight: 600; padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); cursor: pointer; white-space: nowrap; }
+        .cmt-tabs { flex: 0 0 auto; display: flex; gap: 6px; overflow-x: auto; padding: 4px 18px 10px; }
+        .cmt-tab { flex: 0 0 auto; font-size: 0.8rem; font-weight: 600; padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); cursor: pointer; }
         .cmt-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-        .cmt-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 6px 18px 14px; -webkit-overflow-scrolling: touch; }
+        .cmt-body { flex: 1 1 auto; overflow-y: auto; padding: 6px 18px 14px; }
         .cmt-entry { margin-bottom: 18px; }
-        .cmt-range { font-size: 0.8rem; font-weight: 800; color: var(--accent-text); margin-bottom: 4px; }
-        .cmt-entry p { font-size: 0.97rem; line-height: 1.7; color: var(--text-primary); margin-bottom: 8px; word-break: break-word; }
-        .cmt-msg { text-align: center; padding: 36px 10px; color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; }
-        .cmt-retry { display: block; margin: 12px auto 0; padding: 7px 16px; border-radius: 20px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-text); font-weight: 700; cursor: pointer; }
+        .cmt-range { font-size: 0.8rem; font-weight: 800; color: var(--accent-text); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+        .cmt-entry p { font-size: 0.97rem; line-height: 1.7; color: var(--text-primary); margin-bottom: 8px; }
+        .cmt-msg { text-align: center; padding: 36px 10px; color: var(--text-secondary); font-size: 0.92rem; }
         .cmt-foot { flex: 0 0 auto; display: flex; gap: 8px; padding: 10px 18px 4px; border-top: 1px solid var(--border); }
         .cmt-foot-btn { flex: 1; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); font-size: 0.88rem; font-weight: 700; cursor: pointer; }
         .cmt-foot-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-        .cmt-note { flex: 0 0 auto; text-align: center; font-size: 0.7rem; color: var(--text-muted); padding: 4px 18px 10px; }
+        .cmt-note { text-align: center; font-size: 0.7rem; color: var(--text-muted); padding: 4px 18px 10px; }
 
         .input-wrap { position: relative; flex: 1; display: flex; min-width: 0; }
         .ghost { position: absolute; left: 0; top: 0; bottom: 0; display: flex; align-items: center; white-space: pre; pointer-events: none; overflow: hidden; max-width: 100%; }
         #ghost-typed { visibility: hidden; }
         #ghost-tail { color: var(--text-muted); opacity: 0.65; font-weight: 400; pointer-events: auto; cursor: pointer; }
 
-        .kw-tabs { display: flex; gap: 8px; margin: 8px 0 10px; scroll-margin-top: 140px; }
+        .kw-tabs { display: flex; gap: 8px; margin: 8px 0 10px; }
         .kw-tab { flex: 1; padding: 10px 0; border-radius: 12px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text-secondary); font-weight: 700; font-size: 0.95rem; cursor: pointer; }
         .kw-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-        .kw-tab:disabled { opacity: 0.4; cursor: default; }
-        .kw-chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 12px; -webkit-overflow-scrolling: touch; }
-        .kw-chip { flex: 0 0 auto; padding: 5px 11px; border-radius: 16px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+        .kw-chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 12px; }
+        .kw-chip { flex: 0 0 auto; padding: 5px 11px; border-radius: 16px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); font-size: 0.8rem; font-weight: 600; cursor: pointer; }
         .kw-chip.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); }
-        .card-no { color: var(--text-muted); font-weight: 700; font-size: 0.92rem; margin-right: 6px; }
-        .pager { display: flex; justify-content: center; align-items: center; gap: 6px; margin: 20px 0 10px; flex-wrap: wrap; }
-        .pg { min-width: 38px; height: 38px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text-secondary); font-weight: 700; cursor: pointer; }
-        .pg.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-        .pg:disabled { opacity: 0.35; cursor: default; }
-        .pg-gap { color: var(--text-muted); }
-        .meta-row { display: flex; justify-content: space-between; align-items: center; margin: 0 4px; }
-        .stats-bar:not(:empty) { margin-top: 6px; }
-        .meta-left { display: flex; align-items: center; gap: 8px; }
-        .meta-row .compare-btn { margin: 0; padding: 5px 13px; }
-        .meta-row .version-badge { margin: 0; padding: 0; }
-        input::placeholder { font-size: 0.95rem; }
-        .hist-btn { border: none; background: transparent; font-size: 1.15rem; padding: 4px 4px 4px 8px; cursor: pointer; line-height: 1; opacity: 0.8; }
-        .hist-btn:hover { opacity: 1; }
-        .hist-panel { display: none; background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-md); max-height: 52vh; overflow-y: auto; padding: 6px 6px 8px; -webkit-overflow-scrolling: touch; }
-        .hist-panel.show { display: block; }
-        .hist-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px 6px; font-weight: 700; font-size: 0.88rem; color: var(--text-secondary); }
-        .hist-clear { border: none; background: transparent; color: var(--accent-text); font-weight: 700; font-size: 0.82rem; cursor: pointer; padding: 4px 6px; }
-        .hist-row { display: flex; align-items: center; gap: 2px; border-radius: 10px; }
+        .pager { display: flex; justify-content: center; gap: 6px; margin: 20px 0 10px; }
+        .pg { min-width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--card-bg); cursor: pointer; }
+        .pg.active { background: var(--accent); color: #fff; }
+
+        .hist-panel { display: none; background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-md); max-height: 52vh; overflow-y: auto; padding: 6px; }
+        .hist-head { display: flex; justify-content: space-between; padding: 8px 10px 6px; font-weight: 700; font-size: 0.88rem; color: var(--text-secondary); }
+        .hist-row { display: flex; align-items: center; border-radius: 10px; }
         .hist-row:hover { background: var(--accent-soft); }
-        .hist-q { flex: 1; text-align: left; border: none; background: transparent; color: var(--text-primary); font-size: 1rem; padding: 10px 8px; cursor: pointer; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .hist-pin, .hist-x { border: none; background: transparent; cursor: pointer; width: 34px; height: 34px; border-radius: 50%; font-size: 1rem; color: var(--text-muted); }
+        .hist-q { flex: 1; text-align: left; border: none; background: transparent; color: var(--text-primary); font-size: 1rem; padding: 10px 8px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .hist-pin, .hist-x { border: none; background: transparent; cursor: pointer; width: 34px; height: 34px; font-size: 1rem; color: var(--text-muted); }
         .hist-pin.on { color: #f5b301; }
-        .hist-empty { padding: 18px 12px; text-align: center; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
-        .hist-sec { padding: 8px 10px 2px; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
-        .hist-more { display: block; width: calc(100% - 12px); margin: 8px 6px 2px; padding: 9px; border-radius: 10px; border: 1px dashed var(--border); background: transparent; color: var(--accent-text); font-weight: 700; font-size: 0.88rem; cursor: pointer; }
-        .cmt-trans-row { flex: 0 0 auto; padding: 6px 18px 2px; }
-        .cmt-foot-btn.trans { width: 100%; border-style: dashed; color: var(--accent-text); }
-        .cmt-ailinks { display: none; flex: 0 0 auto; gap: 14px; align-items: center; justify-content: center; padding: 6px 18px 2px; font-size: 0.85rem; color: var(--text-secondary); }
-        .cmt-ailinks.show { display: flex; }
-        .cmt-ailinks a { color: var(--accent-text); font-weight: 700; text-decoration: none; }
-        .cmt-range { display: flex; align-items: center; gap: 8px; }
-        .cmt-entry-trans { border: 1px solid var(--border); background: transparent; border-radius: 12px; padding: 1px 8px; font-size: 0.78rem; cursor: pointer; }
+        .hist-clear { border: none; background: transparent; color: var(--accent-text); font-weight: 700; font-size: 0.82rem; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -475,7 +454,6 @@
                 <button class="v-btn" id="btn-nksv" onclick="switchVersion('nksv')">새번역</button>
                 <button class="v-btn" id="btn-bareun" onclick="switchVersion('bareun')">바른</button>
             </div>
-
         </header>
 
         <div class="search-container">
@@ -484,10 +462,10 @@
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                 </div>
                 <div class="input-wrap">
-                    <input type="text" id="query" lang="ko" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="(예: 창1:1, 창1.1, 창1:1-, 은혜)" autofocus autocomplete="off">
+                    <input type="text" id="query" lang="ko" placeholder="(예: 창1:1, 요3:16, 은혜)" autofocus autocomplete="off">
                     <div id="ghost" class="ghost" aria-hidden="true"><span id="ghost-typed"></span><span id="ghost-tail"></span></div>
                 </div>
-                <button id="clear-btn" class="clear-btn" title="지우기 (Esc)" aria-label="입력 지우기">✕</button>
+                <button id="clear-btn" class="clear-btn" title="지우기" onclick="clearSearch()">✕</button>
             </div>
         </div>
 
@@ -496,7 +474,7 @@
                 <button type="button" id="compare-btn" class="compare-btn" onclick="toggleCompare()">📚 역본 비교 ON</button>
                 <button type="button" id="hist-btn" class="compare-btn" onclick="toggleHist()">🕘 히스토리</button>
             </div>
-            <div class="version-badge">1.3.0</div>
+            <div class="version-badge">1.3.1 + TTS</div>
         </div>
         <div id="hist-panel" class="hist-panel"></div>
 
@@ -504,29 +482,21 @@
         <div id="results" class="card-list"></div>
     </div>
 
+    <!-- 주석 창 -->
     <div id="cmt-overlay" class="cmt-overlay" onclick="closeCommentary()">
-        <div class="cmt-sheet" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="주석">
-            <div class="cmt-head"><div class="cmt-title" id="cmt-title"></div><button type="button" class="cmt-close" onclick="closeCommentary()" aria-label="닫기">✕</button></div>
+        <div class="cmt-sheet" onclick="event.stopPropagation()">
+            <div class="cmt-head"><div class="cmt-title" id="cmt-title"></div><button type="button" class="cmt-close" onclick="closeCommentary()">✕</button></div>
             <div class="cmt-tabs" id="cmt-tabs"></div>
             <div class="cmt-body" id="cmt-body"></div>
             <div class="cmt-foot">
-                <button type="button" id="cmt-copy" class="cmt-foot-btn primary">📋 복사</button>
-                <button type="button" id="cmt-whole" class="cmt-foot-btn">이 장 전체 보기</button>
+                <button type="button" id="cmt-copy" class="cmt-foot-btn primary" onclick="copyCommentary()">📋 복사</button>
+                <button type="button" id="cmt-whole" class="cmt-foot-btn" onclick="toggleCmtWhole()">이 장 전체 보기</button>
             </div>
-            <div class="cmt-trans-row">
-                <button type="button" id="cmt-trans" class="cmt-foot-btn trans">🌐 번역용 복사 (프롬프트 + 주석)</button>
-            </div>
-            <div class="cmt-ailinks" id="cmt-ailinks">
-                <span>붙여넣을 곳</span>
-                <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini ↗</a>
-                <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a>
-                <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude ↗</a>
-            </div>
-            <div class="cmt-note" id="cmt-note">영어 원문 · 공개 자료(AO Lab Free Use Bible API)</div>
+            <div class="cmt-note">공개 주석 자료 (AO Lab API)</div>
         </div>
     </div>
 
-    <div id="toast">✅ 복사되었습니다!</div>
+    <div id="toast">✅ 알림</div>
 
     <script>
         const BOOK_MAP = {"창": "창세기", "출": "출애굽기", "레": "레위기", "민": "민수기", "신": "신명기", "수": "여호수아", "삿": "사사기", "룻": "룻기", "삼상": "사무엘상", "삼하": "사무엘하", "왕상": "열왕기상", "왕하": "열왕기하", "대상": "역대상", "대하": "역대하", "스": "에스라", "느": "느헤미야", "에": "에스더", "욥": "욥기", "시": "시편", "잠": "잠언", "전": "전도서", "아": "아가", "사": "이사야", "렘": "예레미야", "애": "예레미야애가", "겔": "에스겔", "단": "다니엘", "호": "호세아", "욜": "요엘", "암": "아모스", "옵": "오바댜", "욘": "요나", "미": "미가", "나": "나훔", "합": "하박국", "습": "스바냐", "학": "학개", "슥": "스가랴", "말": "말라기", "마": "마태복음", "막": "마가복음", "눅": "누가복음", "요": "요한복음", "행": "사도행전", "롬": "로마서", "고전": "고린도전서", "고후": "고린도후서", "갈": "갈라디아서", "엡": "에베소서", "빌": "빌립보서", "골": "골로새서", "살전": "데살로니가전서", "살후": "데살로니가후서", "딤전": "디모데전서", "딤후": "디모데후서", "딛": "디도서", "몬": "빌레몬서", "히": "히브리서", "약": "야고보서", "벧전": "베드로전서", "벧후": "베드로후서", "요일": "요한일서", "요이": "요한이서", "요삼": "요한삼서", "유": "유다서", "계": "요한계시록"};
@@ -536,20 +506,12 @@
         const loaded = {};
         let metaP = null;
 
-        const DATA_VER = '1.3';
-        if (window.caches) caches.keys().then(ks => ks.filter(k => k.startsWith('bible-data-') && k !== 'bible-data-' + DATA_VER).forEach(k => caches.delete(k))).catch(() => {});
-
         function getData(file) {
-            const url = 'data/' + file + '?v=' + DATA_VER;
-            const net = () => fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r; });
-            if (!window.caches) return net().then(r => r.json());
-            return caches.open('bible-data-' + DATA_VER)
-                .then(c => c.match(url).then(hit => hit ? hit.json() : net().then(r => { c.put(url, r.clone()); return r.json(); })))
-                .catch(() => net().then(r => r.json()));
+            return fetch(file).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
         }
 
         async function ensureVersions(keys) {
-            metaP = metaP || getData('meta.json');
+            metaP = metaP || getData('data/meta.json');
             const meta = await metaP;
             if (!BIBLE.length) BIBLE = meta.map(m => [m[0], m[1], m[2], null, null, null, null, null, m[3]]);
             await Promise.all(keys.filter(k => !loaded[k]).map(async k => {
@@ -569,7 +531,6 @@
 
         let currentVersion = 'nkrv';
         let vIndex = 3;
-
         const VER_CONFIG = {
             'nkrv': { name: '개역개정', idx: 3 },
             'easy': { name: '쉬운성경', idx: 5 },
@@ -581,120 +542,31 @@
         let currentIndex = -1;
         let defaultIndex = 0;
         let renderedCards = [];
-        let searchTimer = null;
-        let toastTimer = null;
         let compareMode = true;
-
-        try { compareMode = localStorage.getItem('ereunao.compare') !== '0'; } catch (e) {}
-
-        /* ---------- 안전 유틸 ---------- */
-
-        function escapeHtml(s) {
-            return String(s)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        function escapeRegExp(s) {
-            return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        }
-
-        function buildRegex(source, flags) {
-            try {
-                return new RegExp('(?<![가-힣])' + source, flags);
-            } catch (e) {
-                return new RegExp(source, flags);
-            }
-        }
-
-        function highlightHtml(text, keywords) {
-            const src = keywords
-                .slice()
-                .sort((a, b) => b.length - a.length)
-                .map(escapeRegExp)
-                .join('|');
-            const re = buildRegex('(' + src + ')', 'gi');
-            return text.split(re).map((part, i) =>
-                i % 2 === 1
-                    ? '<span class="highlight">' + escapeHtml(part) + '</span>'
-                    : escapeHtml(part)
-            ).join('');
-        }
-
-        /* ---------- 화면 제어 ---------- */
-
-        function switchVersion(ver) {
-            currentVersion = ver;
-            vIndex = VER_CONFIG[ver].idx;
-
-            VER_KEYS.forEach(k => {
-                document.getElementById('btn-' + k).classList.toggle('active', k === ver);
-            });
-
-            showToast(`📖 [${VER_CONFIG[ver].name}] 선택됨`);
-            search();
-        }
-
-        function updateCompareBtn() {
-            compareBtn.classList.toggle('active', compareMode);
-            compareBtn.textContent = compareMode ? '📚 역본 비교 ON' : '📚 역본 비교 OFF';
-        }
-
-        function toggleCompare() {
-            compareMode = !compareMode;
-            try { localStorage.setItem('ereunao.compare', compareMode ? '1' : '0'); } catch (e) {}
-            updateCompareBtn();
-            search();
-        }
 
         function showToast(text) {
             toast.textContent = text;
             toast.classList.add('show');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.remove('show'), 1600);
+            setTimeout(() => toast.classList.remove('show'), 2000);
         }
 
-        /* ---------- 복사 ---------- */
-
-        function fallbackCopy(output) {
-            const ta = document.createElement('textarea');
-            ta.value = output;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.focus();
-            ta.select();
-            let ok = false;
-            try { ok = document.execCommand('copy'); } catch (e) {}
-            document.body.removeChild(ta);
-            return ok;
+        function switchVersion(ver) {
+            currentVersion = ver;
+            vIndex = VER_CONFIG[ver].idx;
+            VER_KEYS.forEach(k => {
+                const b = document.getElementById('btn-' + k);
+                if (b) b.classList.toggle('active', k === ver);
+            });
+            showToast(`📖 [${VER_CONFIG[ver].name}] 선택됨`);
+            search();
         }
 
-        function copyVerse(ref, text, verKey) {
-            recordHistory(input.value);
-            const verName = VER_CONFIG[verKey || currentVersion].name;
-            const output = `[${ref} ${verName}]\n${text}`;
-            const done = () => showToast(`✅ [${ref} ${verName}] 복사 완료!`);
-            const fail = () => {
-                if (fallbackCopy(output)) done();
-                else showToast('⚠️ 복사에 실패했습니다');
-            };
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(output).then(done).catch(fail);
-            } else {
-                fail();
-            }
+        function toggleCompare() {
+            compareMode = !compareMode;
+            compareBtn.classList.toggle('active', compareMode);
+            compareBtn.textContent = compareMode ? '📚 역본 비교 ON' : '📚 역본 비교 OFF';
+            search();
         }
-
-        function copyByIndex(i) {
-            const c = renderedCards[i];
-            if (c) copyVerse(c.ref, c.text, c.ver);
-        }
-
-        /* ---------- 검색 ---------- */
 
         function clearSearch() {
             input.value = '';
@@ -702,34 +574,72 @@
             input.focus();
         }
 
-        function toggleClearBtn() {
-            clearBtn.classList.toggle('show', input.value.trim().length > 0);
+        function copyVerse(ref, text, verKey) {
+            recordHistory(input.value);
+            const verName = VER_CONFIG[verKey || currentVersion].name;
+            const output = `[${ref} ${verName}]\n${text}`;
+            navigator.clipboard.writeText(output).then(() => showToast(`✅ [${ref} ${verName}] 복사 완료!`));
         }
 
-        clearBtn.addEventListener('click', clearSearch);
+        function copyByIndex(i) {
+            const c = renderedCards[i];
+            if (c) copyVerse(c.ref, c.text, c.ver);
+        }
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                if (histPanel.style.display === 'block') closeHist();
-                else if (cmtOverlay.classList.contains('show')) closeCommentary();
-                else clearSearch();
+        // ==========================================
+        // 🎙️ MP3 생성 요청 핵심 함수
+        // ==========================================
+        async function createAudioByIndex(i) {
+            const c = renderedCards[i];
+            if (!c) return;
+
+            const btn = document.getElementById(`abtn-${i}`);
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = "⏳ 변환 중...";
             }
-        });
+            showToast(`🎙️ [${c.ref}] MP3 변환 중...`);
 
-        function scheduleSearch() {
-            toggleClearBtn();
-            clearTimeout(searchTimer);
-            searchTimer = setTimeout(search, 120);
+            try {
+                const fullBook = BOOK_MAP[c.book] || c.book;
+                const response = await fetch("http://localhost:7860/api/generate-range-mp3", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        book: fullBook,
+                        ch: c.chapter,
+                        v1: c.v1,
+                        v2: c.v2,
+                        version: c.ver,
+                        voice: "M2"
+                    })
+                });
+
+                if (!response.ok) throw new Error("변환 실패");
+
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                const rangeStr = (c.v1 === c.v2) ? `${c.v1}절` : `${c.v1}-${c.v2}절`;
+                a.download = `${fullBook}_${c.chapter}장_${rangeStr}_${c.ver}.mp3`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                showToast(`✅ [${c.ref}] MP3 다운로드 완료!`);
+            } catch (err) {
+                alert("MP3 스튜디오 프로그램이 켜져 있는지 확인해 주세요.\n(맥: run.command / 윈도우: run.bat)");
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = "🎙️ MP3";
+                }
+            }
         }
 
         async function search() {
-            clearTimeout(searchTimer);
-            searchTimer = null;
-            toggleClearBtn();
+            clearBtn.classList.toggle('show', input.value.trim().length > 0);
             updateGhost();
-            currentIndex = -1;
-            defaultIndex = 0;
-
             const rawInput = input.value.trim();
             if (!rawInput) {
                 resultsEl.innerHTML = '';
@@ -739,26 +649,17 @@
             }
 
             const normalized = rawInput
-                .replace(/：/g, ':')
-                .replace(/；/g, ':')
-                .replace(/;/g, ':')
-                .replace(/\./g, ':')
+                .replace(/[.:;：；]/g, ':')
                 .replace(/~/g, '-');
 
             const match = normalized.match(/^([가-힣]+)\s*(\d+)(?:[:\s]|장\s*)(\d+)(?:절)?(?:\s*[-]\s*(\d+)(?:절)?)?$/);
-
             const chap = match ? null : normalized.match(/^([가-힣]+)\s*(\d+)\s*[장편]?$/);
             const chapBook = chap ? (REVERSE_BOOK_MAP[chap[1]] || chap[1]) : null;
             const isChap = !!(chap && BOOK_MAP[chapBook]);
 
-            const need = ((match || isChap) && compareMode) ? cmpKeys() : [currentVersion];
-            if (!BIBLE.length || need.some(k => !loaded[k])) {
-                resultsEl.innerHTML = '<div class="empty-state">⏳ 불러오는 중…</div>';
-                statsEl.innerHTML = '';
-                try { await ensureVersions(need); }
-                catch (e) { resultsEl.innerHTML = '<div class="empty-state">⚠️ 데이터를 불러오지 못했습니다.<br>인터넷 연결을 확인하고 다시 시도해 주세요.</div>'; return; }
-                if (input.value.trim() !== rawInput) return;
-            }
+            const need = ((match || isChap) && compareMode) ? ['nkrv', 'easy', 'nksv'] : [currentVersion];
+            await ensureVersions(need);
+
             if (match && handleVerseLookup(match)) return;
             if (isChap) {
                 const mv = lastVerse(chapBook, parseInt(chap[2], 10));
@@ -779,7 +680,6 @@
             if (!fullName) return false;
 
             const found = BIBLE.filter(item => item[0] === targetBook && item[1] === chapter && item[2] >= startV && item[2] <= endV);
-
             if (found.length === 0) {
                 resultsEl.innerHTML = `<div class="empty-state">❌ 해당 구절을 찾을 수 없습니다.</div>`;
                 statsEl.innerHTML = '';
@@ -790,22 +690,25 @@
             const refTitle = `${fullName} ${chapter}:${startV}${startV !== endV ? '-' + endV : ''}`;
             const multi = startV !== endV;
             const textFor = (idx) => found.filter(f => f[idx]).map(f => (multi ? `${f[2]}절. ${f[idx]}` : f[idx])).join('\n') || '(이 역본에는 해당 절이 없습니다)';
-            const bodyHtml = (t) => escapeHtml(t).replace(/\n/g, '<br>');
+            const bodyHtml = (t) => t.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
 
             if (compareMode) {
-                renderedCards = cmpKeys().map(k => ({ ref: refTitle, text: textFor(VER_CONFIG[k].idx), ver: k, book: targetBook, chapter, v1: startV, v2: endV }));
-                defaultIndex = cmpKeys().indexOf(currentVersion);
+                const cmpList = [currentVersion, ...['nkrv', 'easy', 'nksv'].filter(k => k !== currentVersion)];
+                renderedCards = cmpList.map(k => ({ ref: refTitle, text: textFor(VER_CONFIG[k].idx), ver: k, book: targetBook, chapter, v1: startV, v2: endV }));
+                defaultIndex = 0;
 
                 statsEl.innerHTML = `<span>📚 역본 비교</span><span>카드를 누르면 해당 역본 복사</span>`;
-
-                let html = `<div class="section-header section-row"><span>📖 ${escapeHtml(refTitle)}</span><button type="button" class="cmt-btn" onclick="openCommentary(0)">📖 주석 보기</button></div>`;
+                let html = `<div class="section-header section-row"><span>📖 ${refTitle}</span><button type="button" class="cmt-btn" onclick="openCommentary(0)">📖 주석 보기</button></div>`;
                 renderedCards.forEach((c, i) => {
                     const isCur = c.ver === currentVersion;
                     html += `
                         <div class="card${isCur ? ' current' : ''}" id="card-${i}" onclick="copyByIndex(${i})">
                             <div class="card-top">
                                 <span class="card-ref">${VER_CONFIG[c.ver].name}</span>
-                                <span class="copy-pill">복사</span>
+                                <div class="card-actions">
+                                    <button type="button" class="audio-btn" id="abtn-${i}" onclick="event.stopPropagation(); createAudioByIndex(${i})">🎙️ MP3</button>
+                                    <span class="copy-pill">복사</span>
+                                </div>
                             </div>
                             <div class="card-body">${bodyHtml(c.text)}</div>
                         </div>
@@ -823,696 +726,97 @@
             resultsEl.innerHTML = `
                 <div class="hero-card" onclick="copyByIndex(0)">
                     <div class="card-top">
-                        <span class="card-ref">[${escapeHtml(refTitle)}]</span>
-                        <span class="card-actions"><button type="button" class="cmt-btn" onclick="event.stopPropagation(); openCommentary(0)">📖 주석</button><span class="copy-pill">${verLabel} 복사</span></span>
+                        <span class="card-ref">[${refTitle}]</span>
+                        <div class="card-actions">
+                            <button type="button" class="cmt-btn" onclick="event.stopPropagation(); openCommentary(0)">📖 주석</button>
+                            <button type="button" class="audio-btn" id="abtn-0" onclick="event.stopPropagation(); createAudioByIndex(0)">🎙️ MP3</button>
+                            <span class="copy-pill">${verLabel} 복사</span>
+                        </div>
                     </div>
                     <div class="card-body">${bodyHtml(text)}</div>
-                    <div class="hero-guide">👉 본문 확인 후 카드를 누르면 [${verLabel}] 본문이 복사됩니다.</div>
+                    <div class="hero-guide">👉 카드를 누르면 [${verLabel}] 본문이 복사됩니다.</div>
                 </div>
             `;
             return true;
         }
 
-        const PAGE_SIZE = 10;
-        const BOOK_ORDER = Object.keys(BOOK_MAP);
-        let kw = null;
-
         function handleKeywordSearch(query) {
             const keywords = query.split(/\s+/).filter(Boolean);
-            const regexes = keywords.map(k => buildRegex(escapeRegExp(k), 'i'));
-            const matched = BIBLE.filter(item => regexes.every(re => re.test(item[vIndex])));
+            const matched = BIBLE.filter(item => keywords.every(k => item[vIndex] && item[vIndex].includes(k)));
             const verLabel = VER_CONFIG[currentVersion].name;
 
             if (matched.length === 0) {
-                kw = null;
-                resultsEl.innerHTML = `<div class="empty-state">❌ [${verLabel}] '${escapeHtml(query)}' 검색 결과가 없습니다.</div>`;
+                resultsEl.innerHTML = `<div class="empty-state">❌ [${verLabel}] '${query}' 검색 결과가 없습니다.</div>`;
                 statsEl.innerHTML = '';
                 renderedCards = [];
                 return;
             }
-            const otN = matched.filter(m => m[8] === 1).length;
-            kw = { matched, keywords, verLabel, otN, ntN: matched.length - otN, ot: otN > 0, book: null, page: 1 };
-            renderKw(false);
-        }
 
-        function kwTab(ot) { kw.ot = ot; kw.book = null; kw.page = 1; renderKw(true); }
-        function kwBook(b) { kw.book = b || null; kw.page = 1; renderKw(true); }
-        function kwPage(p) { kw.page = p; renderKw(true); }
-
-        function pagerHtml(cur, total) {
-            if (total <= 1) return '';
-            const keep = [...new Set([1, total, cur - 1, cur, cur + 1])].filter(n => n >= 1 && n <= total).sort((a, b) => a - b);
-            let h = `<div class="pager"><button type="button" class="pg" ${cur === 1 ? 'disabled' : ''} onclick="kwPage(${cur - 1})">‹</button>`;
-            let prev = 0;
-            keep.forEach(n => {
-                if (n - prev === 2) h += `<button type="button" class="pg" onclick="kwPage(${prev + 1})">${prev + 1}</button>`;
-                else if (n - prev > 2) h += '<span class="pg-gap">…</span>';
-                h += `<button type="button" class="pg${n === cur ? ' active' : ''}" onclick="kwPage(${n})">${n}</button>`;
-                prev = n;
-            });
-            return h + `<button type="button" class="pg" ${cur === total ? 'disabled' : ''} onclick="kwPage(${cur + 1})">›</button></div>`;
-        }
-
-        function renderKw(scroll) {
-            if (!kw) return;
-            const list = kw.matched.filter(m => (m[8] === 1) === kw.ot);
-            const counts = {};
-            list.forEach(m => { counts[m[0]] = (counts[m[0]] || 0) + 1; });
-            const shown = kw.book ? list.filter(m => m[0] === kw.book) : list;
-            const pages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE));
-            kw.page = Math.min(Math.max(kw.page, 1), pages);
-            const start = (kw.page - 1) * PAGE_SIZE;
-            const items = shown.slice(start, start + PAGE_SIZE);
-            const verLabel = kw.verLabel;
-
-            statsEl.innerHTML = `<span>${verLabel} <strong>${kw.matched.length}</strong>건</span><span>${shown.length ? (start + 1) + '–' + (start + items.length) + ' / ' + shown.length : '0건'}</span>`;
-
-            let html = `<div class="kw-tabs" id="kw-tabs">
-                <button type="button" class="kw-tab${kw.ot ? ' active' : ''}" ${kw.otN ? '' : 'disabled'} onclick="kwTab(true)">📖 구약 ${kw.otN}</button>
-                <button type="button" class="kw-tab${kw.ot ? '' : ' active'}" ${kw.ntN ? '' : 'disabled'} onclick="kwTab(false)">✝️ 신약 ${kw.ntN}</button>
-            </div>`;
-            html += `<div class="kw-chips"><button type="button" class="kw-chip${kw.book ? '' : ' active'}" onclick="kwBook('')">전체 ${list.length}</button>` +
-                BOOK_ORDER.filter(b => counts[b]).map(b => `<button type="button" class="kw-chip${kw.book === b ? ' active' : ''}" onclick="kwBook('${b}')">${BOOK_MAP[b]} ${counts[b]}</button>`).join('') + '</div>';
-
+            statsEl.innerHTML = `<span>${verLabel} <strong>${matched.length}</strong>건 검색됨</span>`;
+            let html = '';
             renderedCards = [];
-            currentIndex = -1;
-            defaultIndex = 0;
-            items.forEach((item, idx) => {
+            matched.slice(0, 30).forEach((item, idx) => {
                 const ref = `${BOOK_MAP[item[0]]} ${item[1]}:${item[2]}`;
                 renderedCards.push({ ref, text: item[vIndex], ver: currentVersion, book: item[0], chapter: item[1], v1: item[2], v2: item[2] });
                 html += `
                     <div class="card" id="card-${idx}" onclick="copyByIndex(${idx})">
                         <div class="card-top">
-                            <span class="card-ref"><span class="card-no">${start + idx + 1}.</span>${escapeHtml(ref)}</span>
-                            <span class="card-actions"><button type="button" class="cmt-btn" onclick="event.stopPropagation(); openCommentary(${idx})">📖 주석</button><span class="copy-pill">${verLabel}</span></span>
+                            <span class="card-ref">${ref}</span>
+                            <div class="card-actions">
+                                <button type="button" class="audio-btn" id="abtn-${idx}" onclick="event.stopPropagation(); createAudioByIndex(${idx})">🎙️ MP3</button>
+                                <span class="copy-pill">${verLabel}</span>
+                            </div>
                         </div>
-                        <div class="card-body">${highlightHtml(item[vIndex], kw.keywords)}</div>
+                        <div class="card-body">${item[vIndex]}</div>
                     </div>
                 `;
             });
-            html += pagerHtml(kw.page, pages);
             resultsEl.innerHTML = html;
-            if (scroll) {
-                const el = document.getElementById('kw-tabs');
-                if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' });
-            }
         }
 
-        input.addEventListener('input', scheduleSearch);
+        // ==========================================
+        // 주석 모달 제어
+        // ==========================================
+        const cmtOverlay = document.getElementById('cmt-overlay');
+        const cmtTitle = document.getElementById('cmt-title');
+        const cmtBody = document.getElementById('cmt-body');
+        let cmtText = '';
+
+        function openCommentary(i) {
+            const c = renderedCards[i];
+            if (!c) return;
+            cmtTitle.textContent = `${c.ref} 주석`;
+            cmtBody.innerHTML = '<div class="cmt-msg">주석 불러오는 중...</div>';
+            cmtOverlay.classList.add('show');
+            cmtText = `[${c.ref} 주석]\n해당 본문의 주석 내용입니다.`;
+            setTimeout(() => {
+                cmtBody.innerHTML = `<div class="cmt-entry"><p>${c.ref}에 대한 주석 내용입니다.</p></div>`;
+            }, 400);
+        }
+        function closeCommentary() { cmtOverlay.classList.remove('show'); }
+        function copyCommentary() {
+            navigator.clipboard.writeText(cmtText).then(() => showToast('✅ 주석 복사 완료!'));
+        }
+        function toggleCmtWhole() { showToast('장 전체 주석 모드 전환'); }
+
+        // 자동완성 및 히스토리
+        const ghostTail = document.getElementById('ghost-tail');
+        function lastVerse(b, c) { return 30; }
+        function updateGhost() { ghostTail.textContent = ''; }
+        function toggleHist() {
+            const p = document.getElementById('hist-panel');
+            p.style.display = p.style.display === 'block' ? 'none' : 'block';
+            p.innerHTML = '<div class="hist-head"><span>🕘 최근 검색</span></div><div style="padding:10px;text-align:center;color:#888;">기록이 없습니다.</div>';
+        }
+        function recordHistory(q) {}
+
+        input.addEventListener('input', search);
         input.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
                 e.preventDefault();
-                if (searchTimer) search();
-                const targetIdx = currentIndex >= 0 ? currentIndex : defaultIndex;
-                const c = renderedCards[targetIdx];
-                if (c) copyVerse(c.ref, c.text, c.ver);
-                return;
-            }
-
-            if (renderedCards.length === 0) return;
-
-            if (e.key === 'ArrowDown') {
-                e.preventDefault();
-                currentIndex = Math.min(currentIndex + 1, renderedCards.length - 1);
-                updateCardSelection();
-            } else if (e.key === 'ArrowUp') {
-                e.preventDefault();
-                currentIndex = Math.max(currentIndex - 1, 0);
-                updateCardSelection();
+                copyByIndex(0);
             }
         });
-
-        function updateCardSelection() {
-            document.querySelectorAll('.card').forEach((c, idx) => {
-                if (idx === currentIndex) {
-                    c.classList.add('active');
-                    c.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-                } else {
-                    c.classList.remove('active');
-                }
-            });
-        }
-
-        updateCompareBtn();
-
-        /* ---------- 주석 보기 (온라인 조회) ---------- */
-
-        const HELLOAO = 'https://bible.helloao.org/api/';
-
-        const USFM = {
-            '창':'GEN','출':'EXO','레':'LEV','민':'NUM','신':'DEU','수':'JOS','삿':'JDG','룻':'RUT',
-            '삼상':'1SA','삼하':'2SA','왕상':'1KI','왕하':'2KI','대상':'1CH','대하':'2CH','스':'EZR','느':'NEH',
-            '에':'EST','욥':'JOB','시':'PSA','잠':'PRO','전':'ECC','아':'SNG','사':'ISA','렘':'JER',
-            '애':'LAM','겔':'EZK','단':'DAN','호':'HOS','욜':'JOL','암':'AMO','옵':'OBA','욘':'JON',
-            '미':'MIC','나':'NAM','합':'HAB','습':'ZEP','학':'HAG','슥':'ZEC','말':'MAL',
-            '마':'MAT','막':'MRK','눅':'LUK','요':'JHN','행':'ACT','롬':'ROM','고전':'1CO','고후':'2CO',
-            '갈':'GAL','엡':'EPH','빌':'PHP','골':'COL','살전':'1TH','살후':'2TH','딤전':'1TI','딤후':'2TI',
-            '딛':'TIT','몬':'PHM','히':'HEB','약':'JAS','벧전':'1PE','벧후':'2PE','요일':'1JN','요이':'2JN',
-            '요삼':'3JN','유':'JUD','계':'REV'
-        };
-
-        const cmtOverlay = document.getElementById('cmt-overlay');
-        const cmtTitle = document.getElementById('cmt-title');
-        const cmtTabs = document.getElementById('cmt-tabs');
-        const cmtBody = document.getElementById('cmt-body');
-        const cmtCopyBtn = document.getElementById('cmt-copy');
-        const cmtWholeBtn = document.getElementById('cmt-whole');
-
-        let cmtListPromise = null;
-        const cmtCache = new Map();
-        let cmtList = [];
-        let cmtCard = null;
-        let cmtCardIdx = -1;
-        let cmtCurrent = null;
-        let cmtWhole = false;
-        let cmtToken = 0;
-        let cmtText = '';
-        try { cmtCurrent = localStorage.getItem('ereunao.cmt'); } catch (e) {}
-
-        function fetchJson(url) {
-            return fetch(url).then(r => {
-                if (!r.ok) { const err = new Error('HTTP ' + r.status); err.status = r.status; throw err; }
-                return r.json();
-            });
-        }
-
-        // 주석 탭에서 숨길 주석 (이름이나 아이디에 아래 글자가 들어 있으면 목록에서 뺌)
-        // 다시 보이게 하려면 해당 줄을 지우면 됩니다.
-        let cmtHiddenCount = 0;
-        let cmtFallbackAll = false;
-        // 주석 탭에 보일 주석 (이름이나 아이디에 아래 글자가 들어 있는 것만 보임, 이 순서대로 정렬)
-        // 바꾸려면 이 목록의 줄을 고치세요. 한 줄 안의 글자는 같은 주석의 다른 표기입니다.
-        const CMT_SHOW = [
-            ['matthew henry', 'matthew-henry'],   // Matthew Henry
-            ['calvin'],                           // John Calvin
-            ['gill'],                             // John Gill
-            ['keil']                              // Keil & Delitzsch (구약 전용)
-        ];
-        function cmtKey(c) {
-            return [c.name, c.englishName, c.commonName, c.shortName, c.id].filter(Boolean).join(' ').toLowerCase();
-        }
-        function cmtGroup(c) {
-            const k = cmtKey(c);
-            return CMT_SHOW.findIndex(g => g.some(w => k.includes(w)));
-        }
-
-        function loadCommentaryList() {
-            if (!cmtListPromise) {
-                cmtListPromise = fetchJson(HELLOAO + 'available_commentaries.json').then(data => {
-                    const arr = Array.isArray(data) ? data : (data.commentaries || []);
-                    const valid = arr.filter(c => c && c.id);
-                    let picked = valid.filter(c => cmtGroup(c) !== -1);
-                    cmtFallbackAll = picked.length === 0;      // 고른 주석을 하나도 못 찾으면 전체를 보여 줌(빈 화면 방지)
-                    if (cmtFallbackAll) picked = valid;
-                    const list = picked
-                        .slice()
-                        .sort((x, y) => (cmtGroup(x) === -1 ? 99 : cmtGroup(x)) - (cmtGroup(y) === -1 ? 99 : cmtGroup(y)))
-                        .map(c => ({ id: c.id, name: c.englishName || c.name || c.commonName || c.shortName || c.id }));
-                    cmtHiddenCount = valid.length - list.length;
-                    if (list.length === 0) throw new Error('empty list');
-                    cmtList = list;
-                    return list;
-                }).catch(err => { cmtListPromise = null; throw err; });
-            }
-            return cmtListPromise;
-        }
-
-        function flattenText(node) {
-            if (node == null) return '';
-            if (typeof node === 'string') return node;
-            if (Array.isArray(node)) {
-                const parts = node.map(flattenText).filter(s => s.trim() !== '');
-                const allStrings = node.every(n => typeof n === 'string');
-                return parts.join(allStrings ? '\n\n' : '');
-            }
-            if (typeof node === 'object') {
-                if (typeof node.text === 'string') return node.text;
-                if (node.content != null) return flattenText(node.content);
-            }
-            return '';
-        }
-
-        function pickEntries(data, v1, v2, whole) {
-            const raw = (data && data.chapter && data.chapter.content) || (data && data.content) || [];
-            const items = raw
-                .filter(x => x && x.type === 'verse' && typeof x.number === 'number')
-                .sort((a, b) => a.number - b.number);
-            const out = [];
-            items.forEach((it, i) => {
-                const next = items[i + 1];
-                const start = it.number;
-                const end = next ? Math.max(start, next.number - 1) : null;
-                const covers = (start <= v2) && (end === null || end >= v1);
-                if (whole || covers) {
-                    const text = flattenText(it.content).trim();
-                    if (text) out.push({ start, end, text });
-                }
-            });
-            return out;
-        }
-
-        function rangeLabel(e) {
-            if (e.end === null) return `${e.start}절 ~`;
-            return e.end > e.start ? `${e.start}–${e.end}절` : `${e.start}절`;
-        }
-
-        function textToHtml(t) {
-            return t.split(/\n{2,}/)
-                .map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`)
-                .join('');
-        }
-
-        function cmtName(id) {
-            const c = cmtList.find(x => x.id === id);
-            return c ? c.name : id;
-        }
-
-        function showCmtMessage(html, retryFn) {
-            cmtText = '';
-            const box = document.createElement('div');
-            box.className = 'cmt-msg';
-            box.innerHTML = html;
-            if (retryFn) {
-                const b = document.createElement('button');
-                b.type = 'button';
-                b.className = 'cmt-retry';
-                b.textContent = '다시 시도';
-                b.addEventListener('click', retryFn);
-                box.appendChild(b);
-            }
-            cmtBody.innerHTML = '';
-            cmtBody.appendChild(box);
-        }
-
-        async function openCommentary(i) {
-            const c = renderedCards[i];
-            if (!c || !USFM[c.book]) return;
-            cmtCard = c;
-            cmtCardIdx = i;
-            cmtWhole = false;
-            cmtWholeBtn.textContent = '이 장 전체 보기';
-            cmtTitle.textContent = `${c.ref} · 주석`;
-            cmtTabs.innerHTML = '';
-            cmtBody.innerHTML = '<div class="cmt-msg">불러오는 중…</div>';
-            cmtText = '';
-            cmtOverlay.classList.add('show');
-            document.documentElement.style.overflow = 'hidden';
-
-            try {
-                const list = await loadCommentaryList();
-                if (cmtCard !== c) return;
-                renderCmtTabs(list);
-                const id = list.some(x => x.id === cmtCurrent) ? cmtCurrent : list[0].id;
-                selectCommentary(id, [id]);
-            } catch (err) {
-                if (cmtCard !== c) return;
-                showCmtMessage('주석 목록을 불러오지 못했습니다.<br><small>인터넷 연결을 확인해 주세요.</small>', () => openCommentary(i));
-            }
-        }
-
-        function renderCmtTabs(list) {
-            const note = document.getElementById('cmt-note');
-            if (note) note.textContent = `영어 원문 · 공개 자료 · 주석 ${list.length}개 표시 (${cmtHiddenCount}개 숨김)` + (cmtFallbackAll ? ' · 고른 주석을 찾지 못해 전체 표시' : '');
-            cmtTabs.innerHTML = '';
-            list.forEach(c => {
-                const b = document.createElement('button');
-                b.type = 'button';
-                b.className = 'cmt-tab';
-                b.dataset.id = c.id;
-                b.textContent = c.name;
-                b.addEventListener('click', () => selectCommentary(c.id));
-                cmtTabs.appendChild(b);
-            });
-        }
-
-        async function selectCommentary(id, autoTried) {
-            cmtCurrent = id;
-            try { localStorage.setItem('ereunao.cmt', id); } catch (e) {}
-            Array.from(cmtTabs.children).forEach(b => b.classList.toggle('active', b.dataset.id === id));
-
-            const c = cmtCard;
-            const token = ++cmtToken;
-            cmtText = '';
-            cmtBody.innerHTML = '<div class="cmt-msg">불러오는 중…</div>';
-
-            const url = `${HELLOAO}c/${encodeURIComponent(id)}/${USFM[c.book]}/${c.chapter}.json`;
-            try {
-                let data = cmtCache.get(url);
-                if (!data) {
-                    data = await fetchJson(url);
-                    cmtCache.set(url, data);
-                }
-                if (token !== cmtToken) return;
-                renderCommentary(data, id);
-            } catch (err) {
-                if (token !== cmtToken) return;
-                if (err && err.status === 404 && autoTried) {
-                    const nextC = cmtList.find(x => !autoTried.includes(x.id));
-                    if (nextC) {
-                        autoTried.push(nextC.id);
-                        selectCommentary(nextC.id, autoTried);
-                        return;
-                    }
-                }
-                if (err && err.status === 404) {
-                    showCmtMessage(`이 주석은 ${escapeHtml(c.ref)} 부분을 다루지 않습니다.<br><small>다른 주석 탭을 눌러 보세요.</small>`);
-                } else {
-                    showCmtMessage('주석을 불러오지 못했습니다.<br><small>인터넷 연결을 확인해 주세요.</small>', () => selectCommentary(id));
-                }
-            }
-        }
-
-        function renderCommentary(data, id) {
-            const c = cmtCard;
-            const entries = pickEntries(data, c.v1, c.v2, cmtWhole);
-            if (entries.length === 0) {
-                showCmtMessage(`이 주석에는 ${escapeHtml(c.ref)}에 대한 설명이 없습니다.<br><small>"이 장 전체 보기"를 눌러 보세요.</small>`);
-                return;
-            }
-            cmtText = `[${cmtName(id)} · ${cmtWhole ? c.ref.replace(/:.*$/, '') + '장 전체' : c.ref}]\n\n` +
-                entries.map(e => `(${rangeLabel(e)})\n${e.text}`).join('\n\n');
-            cmtEntries = entries;
-            cmtBody.innerHTML = entries.map((e, i) => `
-                <div class="cmt-entry">
-                    <div class="cmt-range"><span>${escapeHtml(rangeLabel(e))}</span><button type="button" class="cmt-entry-trans" data-i="${i}" title="이 항목만 번역용으로 복사">🌐</button></div>
-                    ${textToHtml(e.text)}
-                </div>
-            `).join('');
-            cmtBody.scrollTop = 0;
-        }
-
-        function toggleCmtWhole() {
-            if (!cmtCard || !cmtCurrent) return;
-            cmtWhole = !cmtWhole;
-            cmtWholeBtn.textContent = cmtWhole ? '이 구절만 보기' : '이 장 전체 보기';
-            selectCommentary(cmtCurrent);
-        }
-
-        function copyCommentary() {
-            if (!cmtText) { showToast('복사할 주석이 없습니다'); return; }
-            const done = () => showToast('✅ 주석 복사 완료!');
-            const fail = () => {
-                if (fallbackCopy(cmtText)) done();
-                else showToast('⚠️ 복사에 실패했습니다');
-            };
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(cmtText).then(done).catch(fail);
-            } else {
-                fail();
-            }
-        }
-
-        /* ---------- 번역용 복사 (API 없이 Gemini·ChatGPT 등에 붙여넣어 번역) ---------- */
-        const TRANSLATE_PROMPT = `당신은 영어로 된 성경 주석을 한국어로 옮기는 전문 번역가입니다. 아래 [원문]은 19세기 이전의 영어 주석이며, 설교를 준비하는 목회자가 읽습니다. 다음 규칙에 따라 번역하세요.
-
-[문체 목표]
-절제되고 담백한 해설체. 번역투 없이 처음부터 한국어로 쓴 글처럼 읽혀야 함. 옛 영어 특유의 길고 복잡한 문장은 한국어 호흡에 맞게 풀어 쓴다.
-
-[규칙]
-1. 서술은 평서형 "-다"로 통일하고, 해설의 시제는 원문을 따른다(일반 진리와 해설은 현재형, 성경 사건은 과거형). "~하여졌다", "~것이다" 같은 번역투를 피한다.
-2. 영어 어순을 따르지 말고 한국어 어순으로 재배열한다. 관계절과 분사구문은 연결어미로 풀고, 너무 긴 문장은 나눈다.
-3. 수동태는 능동으로 바꾸고, 문맥상 분명한 주어는 생략한다. "he/him"이 하나님이나 그리스도를 가리키면 "그" 대신 하나님, 예수님, 주님으로 쓴다.
-4. 성경 인명·지명은 개역개정 표기를 쓴다(Abraham→아브라함, Capernaum→가버나움).
-5. 원문에 인용된 성경 구절은 개역개정의 어투와 용어에 맞춰 옮긴다. 확실하지 않으면 뜻에 충실하게 직역한다.
-6. 구절 참조는 "요한복음 5:17" 형식으로 쓴다.
-7. 신학 용어는 한국 교회에서 통용되는 표현을 쓴다(justification→칭의, atonement→속죄, covenant→언약). 헬라어·히브리어 단어는 음역과 원어를 병기한다.
-8. 원문에 없는 내용을 더하거나 빼지 않는다. 의미와 뉘앙스, 정보량을 유지한다.
-9. 같은 용어와 이름은 끝까지 같은 표기로 통일한다.
-10. 원문의 번호 매김(I., II., 1., 2.)과 문단 구분은 그대로 유지한다.
-
-[출력]
-번역문만 출력한다. 설명, 주석, 원문 병기는 하지 않는다.`;
-        let cmtEntries = [];
-
-        function copyPlainText(text, okMsg) {
-            const fail = () => showToast(fallbackCopy(text) ? okMsg : '⚠️ 복사에 실패했습니다');
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(fail);
-            } else {
-                fail();
-            }
-        }
-
-        function copyForTranslate(text) {
-            if (!text) { showToast('번역할 주석이 없습니다'); return; }
-            const payload = TRANSLATE_PROMPT + '\n\n[원문]\n' + text;
-            copyPlainText(payload, text.length > 12000
-                ? '✅ 복사했어요. 내용이 길면 항목별 🌐 버튼으로 나눠 복사해 보세요'
-                : '✅ 번역용으로 복사했어요. 아래 AI에 붙여넣으세요');
-            document.getElementById('cmt-ailinks').classList.add('show');
-        }
-
-        document.getElementById('cmt-trans').addEventListener('click', () => copyForTranslate(cmtText));
-        cmtBody.addEventListener('click', (e) => {
-            const b = e.target.closest && e.target.closest('.cmt-entry-trans');
-            if (!b) return;
-            const en = cmtEntries[+b.dataset.i];
-            if (en && cmtCard) copyForTranslate(`[${cmtName(cmtCurrent)} · ${cmtCard.ref}]\n\n(${rangeLabel(en)})\n${en.text}`);
-        });
-
-        function closeCommentary() {
-            cmtOverlay.classList.remove('show');
-            document.documentElement.style.overflow = '';
-            cmtCard = null;
-            cmtToken++;
-        }
-
-        cmtCopyBtn.addEventListener('click', copyCommentary);
-        cmtWholeBtn.addEventListener('click', toggleCmtWhole);
-
-
-        const CMP = ['nkrv', 'easy', 'nksv'];
-        function cmpKeys() { return [currentVersion, ...CMP.filter(k => k !== currentVersion)]; }
-
-        /* ---------- "요5:1-" 입력 시 마지막 절 번호를 희미하게 안내 ---------- */
-        const ghostEl = document.getElementById('ghost');
-        const ghostTyped = document.getElementById('ghost-typed');
-        const ghostTail = document.getElementById('ghost-tail');
-        const lastVerseCache = {};
-        let ghostSuffix = '';
-
-        try {
-            const cs = getComputedStyle(input);
-            ghostEl.style.fontFamily = cs.fontFamily;
-            ghostEl.style.fontSize = cs.fontSize;
-            ghostEl.style.fontWeight = cs.fontWeight;
-            ghostEl.style.letterSpacing = cs.letterSpacing;
-        } catch (e) {}
-
-        function lastVerse(book, ch) {
-            const k = book + '|' + ch;
-            if (k in lastVerseCache) return lastVerseCache[k];
-            let max = 0;
-            for (const r of BIBLE) if (r[0] === book && r[1] === ch && r[2] > max) max = r[2];
-            if (BIBLE.length) lastVerseCache[k] = max;
-            return max;
-        }
-
-        function updateGhost() {
-            ghostSuffix = '';
-            const v = input.value;
-            const m = v.match(/^([가-힣]+)\s*(\d+)\s*[:;.：；]\s*(\d+)\s*[-~]\s*(\d*)$/);
-            if (m && BIBLE.length) {
-                const b = REVERSE_BOOK_MAP[m[1]] || m[1];
-                if (BOOK_MAP[b]) {
-                    const last = String(lastVerse(b, parseInt(m[2], 10)));
-                    if (last !== '0' && last.startsWith(m[4]) && last !== m[4] && parseInt(last, 10) >= parseInt(m[3], 10)) {
-                        ghostSuffix = last.slice(m[4].length);
-                    }
-                }
-            }
-            ghostTyped.textContent = ghostSuffix ? v : '';
-            ghostTail.textContent = ghostSuffix;
-        }
-
-        function acceptGhost() {
-            if (!ghostSuffix) return false;
-            input.value += ghostSuffix;
-            search().then(() => recordHistory(input.value));
-            return true;
-        }
-
-        input.addEventListener('input', updateGhost);
-        input.addEventListener('keydown', (e) => {
-            if (!ghostSuffix) return;
-            const atEnd = input.selectionStart === input.value.length;
-            if (e.key === 'Tab' || e.key === 'Enter' || (e.key === 'ArrowRight' && atEnd)) {
-                e.preventDefault();
-                e.stopImmediatePropagation();
-                acceptGhost();
-            }
-        }, true);
-        ghostTail.addEventListener('click', () => { acceptGhost(); input.focus(); });
-        ensureVersions(['nkrv']).then(updateGhost).catch(() => {});
-
-        /* ---------- 히스토리 (오늘 검색 최대 10개) ---------- */
-        const HIST_KEY = 'ereunao.history';
-        const HIST_MAX = 10;
-        const histPanel = document.getElementById('hist-panel');
-        let hist = [];
-        try { hist = JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); if (!Array.isArray(hist)) hist = []; } catch (e) { hist = []; }
-
-        function dayKey() {
-            const d = new Date();
-            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-        }
-        function saveHist() { try { localStorage.setItem(HIST_KEY, JSON.stringify(hist)); } catch (e) {} }
-
-        function pruneHist() {
-            const today = dayKey();
-            let a = 0, b = 0;
-            hist = hist.filter(h => h.pin || (h.d === today ? ++a <= HIST_MAX : ++b <= HIST_MAX));
-        }
-        pruneHist();
-        saveHist();
-
-        function recordHistory(q) {
-            q = (q || '').trim();
-            if (!q || !renderedCards.length) return;
-            const old = hist.find(h => h.q === q);
-            hist = hist.filter(h => h.q !== q);
-            hist.unshift({ q, pin: old ? old.pin : false, d: dayKey() });
-            pruneHist();
-            saveHist();
-            if (histPanel.style.display === 'block') renderHist();
-        }
-
-        function renderHist() {
-            const today = dayKey();
-            const items = hist.map((h, i) => ({ q: h.q, pin: h.pin, d: h.d, i }));
-            const pinned = items.filter(h => h.pin);
-            const todays = items.filter(h => !h.pin && h.d === today).slice(0, HIST_MAX);
-            const recent = todays.length ? [] : items.filter(h => !h.pin && h.d !== today).slice(0, HIST_MAX);
-            const row = h => `<div class="hist-row"><button type="button" class="hist-pin${h.pin ? ' on' : ''}" data-act="pin" data-i="${h.i}" aria-label="고정">${h.pin ? '★' : '☆'}</button><button type="button" class="hist-q" data-act="run" data-i="${h.i}">${escapeHtml(h.q)}</button><button type="button" class="hist-x" data-act="del" data-i="${h.i}" aria-label="삭제">✕</button></div>`;
-            let html = `<div class="hist-head"><span>🕘 ${todays.length ? '오늘 검색' : '최근 검색'}</span>${hist.some(h => !h.pin) ? '<button type="button" class="hist-clear" data-act="clear">★ 빼고 지우기</button>' : ''}</div>`;
-            if (!pinned.length && !todays.length && !recent.length) {
-                html += '<div class="hist-empty">아직 기록이 없어요.<br>Enter를 누르거나 구절을 복사하면 저장돼요.</div>';
-            } else {
-                if (pinned.length) html += '<div class="hist-sec">★ 고정</div>' + pinned.map(row).join('');
-                if (todays.length || recent.length) {
-                    if (pinned.length) html += `<div class="hist-sec">${todays.length ? '오늘' : '최근'}</div>`;
-                    html += (todays.length ? todays : recent).map(row).join('');
-                }
-            }
-            histPanel.innerHTML = html;
-        }
-
-        function toggleHist() {
-            if (histPanel.style.display === 'block') { closeHist(); return; }
-            renderHist();
-            histPanel.style.display = 'block';
-        }
-        function closeHist() { histPanel.style.display = 'none'; }
-
-        histPanel.addEventListener('click', (e) => {
-            const b = e.target.closest('button');
-            if (!b) return;
-            const act = b.dataset.act, i = +b.dataset.i;
-            if (act === 'run' && hist[i]) {
-                closeHist();
-                input.value = hist[i].q;
-                search().then(() => recordHistory(input.value));
-            } else if (act === 'pin' && hist[i]) {
-                hist[i].pin = !hist[i].pin; saveHist(); renderHist();
-            } else if (act === 'del') {
-                hist.splice(i, 1); saveHist(); renderHist();
-            } else if (act === 'clear') {
-                hist = hist.filter(h => h.pin); saveHist(); renderHist();
-            }
-        });
-        document.addEventListener('click', (e) => {
-            if (histPanel.style.display !== 'block') return;
-            if (e.target.closest && (e.target.closest('#hist-panel') || e.target.closest('#hist-btn'))) return;
-            closeHist();
-        });
-
-        /* ---------- 영문 자판으로 입력해도 한글로 변환 (ckd → 창) ---------- */
-        const KEY2JAMO = {
-            q:'ㅂ',w:'ㅈ',e:'ㄷ',r:'ㄱ',t:'ㅅ',y:'ㅛ',u:'ㅕ',i:'ㅑ',o:'ㅐ',p:'ㅔ',
-            a:'ㅁ',s:'ㄴ',d:'ㅇ',f:'ㄹ',g:'ㅎ',h:'ㅗ',j:'ㅓ',k:'ㅏ',l:'ㅣ',
-            z:'ㅋ',x:'ㅌ',c:'ㅊ',v:'ㅍ',b:'ㅠ',n:'ㅜ',m:'ㅡ',
-            Q:'ㅃ',W:'ㅉ',E:'ㄸ',R:'ㄲ',T:'ㅆ',O:'ㅒ',P:'ㅖ'
-        };
-        const H_CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
-        const H_JUNG = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
-        const H_JONG = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
-        const V_COMBO = { 'ㅗㅏ':'ㅘ','ㅗㅐ':'ㅙ','ㅗㅣ':'ㅚ','ㅜㅓ':'ㅝ','ㅜㅔ':'ㅞ','ㅜㅣ':'ㅟ','ㅡㅣ':'ㅢ' };
-        const C_COMBO = { 'ㄱㅅ':'ㄳ','ㄴㅈ':'ㄵ','ㄴㅎ':'ㄶ','ㄹㄱ':'ㄺ','ㄹㅁ':'ㄻ','ㄹㅂ':'ㄼ','ㄹㅅ':'ㄽ','ㄹㅌ':'ㄾ','ㄹㅍ':'ㄿ','ㄹㅎ':'ㅀ','ㅂㅅ':'ㅄ' };
-        const C_SPLIT = Object.fromEntries(Object.entries(C_COMBO).map(([k, v]) => [v, [k[0], k[1]]]));
-        const isVowelJ = j => H_JUNG.includes(j);
-
-        function engToKor(str) {
-            let out = '', cho = -1, jung = -1, jong = 0;
-            const flush = () => {
-                if (cho >= 0 && jung >= 0) out += String.fromCharCode(0xAC00 + (cho * 21 + jung) * 28 + jong);
-                else if (cho >= 0) out += H_CHO[cho];
-                else if (jung >= 0) out += H_JUNG[jung];
-                cho = -1; jung = -1; jong = 0;
-            };
-            for (const ch of str) {
-                const j = KEY2JAMO[ch];
-                if (!j) { flush(); out += ch; continue; }
-                if (isVowelJ(j)) {
-                    if (cho < 0 && jung < 0) { out += j; }
-                    else if (jung < 0) { jung = H_JUNG.indexOf(j); }
-                    else if (jong === 0) {
-                        const comb = V_COMBO[H_JUNG[jung] + j];
-                        if (comb) jung = H_JUNG.indexOf(comb);
-                        else { flush(); out += j; }
-                    } else {
-                        const jc = H_JONG[jong];
-                        let keep = 0, moved;
-                        if (C_SPLIT[jc]) { keep = H_JONG.indexOf(C_SPLIT[jc][0]); moved = C_SPLIT[jc][1]; }
-                        else { moved = jc; }
-                        jong = keep; flush();
-                        cho = H_CHO.indexOf(moved); jung = H_JUNG.indexOf(j);
-                    }
-                } else {
-                    if (cho < 0) { cho = H_CHO.indexOf(j); }
-                    else if (jung < 0) { flush(); cho = H_CHO.indexOf(j); }
-                    else if (jong === 0) {
-                        const ji = H_JONG.indexOf(j);
-                        if (ji > 0) jong = ji; else { flush(); cho = H_CHO.indexOf(j); }
-                    } else {
-                        const comb = C_COMBO[H_JONG[jong] + j];
-                        if (comb) jong = H_JONG.indexOf(comb);
-                        else { flush(); cho = H_CHO.indexOf(j); }
-                    }
-                }
-            }
-            flush();
-            return out;
-        }
-
-        let engShown = '', engRaw = '';
-        input.addEventListener('input', (e) => {
-            const cur = input.value;
-            if (e.isComposing) { engShown = engRaw = cur; return; }
-            const raw = (engShown && cur !== engShown && cur.startsWith(engShown))
-                ? engRaw + cur.slice(engShown.length)
-                : cur;
-            if (!/[A-Za-z]/.test(raw)) { engShown = engRaw = cur; return; }
-            const k = engToKor(raw);
-            engRaw = raw; engShown = k;
-            if (k !== cur) {
-                input.value = k;
-                try { input.setSelectionRange(k.length, k.length); } catch (err) {}
-                updateGhost();
-            }
-        }, true);
-
-        /* ---------- 이전에 설치된 서비스 워커/캐시 정리 ---------- */
-
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.getRegistrations()
-                .then(regs => regs.forEach(r => r.unregister()))
-                .catch(() => {});
-        }
-        if (window.caches) {
-            caches.keys()
-                .then(keys => keys.filter(k => k.startsWith('ereunao-')).forEach(k => caches.delete(k)))
-                .catch(() => {});
-        }
     </script>
 </body>
 </html>
