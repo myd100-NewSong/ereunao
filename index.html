@@ -542,7 +542,7 @@
                 <button type="button" id="compare-btn" class="compare-btn" onclick="toggleCompare()">📚 역본 비교 ON</button>
                 <button type="button" id="hist-btn" class="compare-btn" onclick="toggleHist()">🕘 히스토리</button>
             </div>
-            <div class="version-badge">1.3.2-mh</div>
+            <div class="version-badge">1.3.2</div>
         </div>
         <div id="hist-panel" class="hist-panel"></div>
 
@@ -568,7 +568,7 @@
                 <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a>
                 <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude ↗</a>
             </div>
-            <div class="cmt-note" id="cmt-note">매튜헨리(한글) 로컬 · 영어 원문 · 공개 자료(AO Lab Free Use Bible API)</div>
+            <div class="cmt-note" id="cmt-note">영어 원문 · 공개 자료(AO Lab Free Use Bible API)</div>
         </div>
     </div>
 
@@ -1067,7 +1067,7 @@
 
         updateCompareBtn();
 
-        /* ---------- 주석 보기 (로컬 매튜헨리 한글 + 온라인 조회) ---------- */
+        /* ---------- 주석 보기 (온라인 조회) ---------- */
 
         const HELLOAO = 'https://bible.helloao.org/api/';
 
@@ -1125,7 +1125,6 @@
         }
 
         function loadCommentaryList() {
-            const localTab = { id: 'local-mh', name: '매튜헨리(한글)' };
             if (!cmtListPromise) {
                 cmtListPromise = fetchJson(HELLOAO + 'available_commentaries.json').then(data => {
                     const arr = Array.isArray(data) ? data : (data.commentaries || []);
@@ -1138,15 +1137,10 @@
                         .sort((x, y) => (cmtGroup(x) === -1 ? 99 : cmtGroup(x)) - (cmtGroup(y) === -1 ? 99 : cmtGroup(y)))
                         .map(c => ({ id: c.id, name: c.englishName || c.name || c.commonName || c.shortName || c.id }));
                     cmtHiddenCount = valid.length - list.length;
-                    list.unshift(localTab);
+                    if (list.length === 0) throw new Error('empty list');
                     cmtList = list;
                     return list;
-                }).catch(() => {
-                    cmtHiddenCount = 0;
-                    cmtFallbackAll = false;
-                    cmtList = [localTab];
-                    return cmtList;
-                });
+                }).catch(err => { cmtListPromise = null; throw err; });
             }
             return cmtListPromise;
         }
@@ -1246,7 +1240,7 @@
 
         function renderCmtTabs(list) {
             const note = document.getElementById('cmt-note');
-            if (note) note.textContent = `매튜헨리(한글) 로컬 · 영어 원문 공개 자료 · 주석 ${list.length}개 표시 (${cmtHiddenCount}개 숨김)` + (cmtFallbackAll ? ' · 고른 주석을 찾지 못해 전체 표시' : '');
+            if (note) note.textContent = `영어 원문 · 공개 자료 · 주석 ${list.length}개 표시 (${cmtHiddenCount}개 숨김)` + (cmtFallbackAll ? ' · 고른 주석을 찾지 못해 전체 표시' : '');
             cmtTabs.innerHTML = '';
             list.forEach(c => {
                 const b = document.createElement('button');
@@ -1259,56 +1253,17 @@
             });
         }
 
-        function normalizeLocalChapterData(raw, chapterNum) {
-            if (!raw) return null;
-            const chapObj = (raw[String(chapterNum)] || raw[chapterNum] || (raw.chapter && raw.chapter.content ? raw.chapter : raw));
-            if (!chapObj) return null;
-            if (Array.isArray(chapObj.content)) return { chapter: chapObj };
-            if (Array.isArray(chapObj)) {
-                return {
-                    chapter: {
-                        content: chapObj.map((item, idx) => ({
-                            type: 'verse',
-                            number: typeof item.number === 'number' ? item.number : (idx + 1),
-                            content: item.content || item.text || ''
-                        }))
-                    }
-                };
-            }
-            if (typeof chapObj === 'object') {
-                const entries = Object.entries(chapObj)
-                    .filter(([k, v]) => /^\d+$/.test(k) && v != null)
-                    .sort((a, b) => Number(a[0]) - Number(b[0]))
-                    .map(([k, v]) => ({
-                        type: 'verse',
-                        number: Number(k),
-                        content: typeof v === 'object' && v.content ? v.content : v
-                    }));
-                if (entries.length) return { chapter: { content: entries } };
-            }
-            return null;
-        }
-
         async function selectCommentary(id, autoTried) {
             cmtCurrent = id;
             try { localStorage.setItem('ereunao.cmt', id); } catch (e) {}
             Array.from(cmtTabs.children).forEach(b => b.classList.toggle('active', b.dataset.id === id));
-
-            const isLocalMh = (id === 'local-mh');
-            const transRow = document.querySelector('.cmt-trans-row');
-            if (transRow) transRow.style.display = isLocalMh ? 'none' : '';
-            if (isLocalMh) document.getElementById('cmt-ailinks').classList.remove('show');
 
             const c = cmtCard;
             const token = ++cmtToken;
             cmtText = '';
             cmtBody.innerHTML = '<div class="cmt-msg">불러오는 중…</div>';
 
-            const usfm = USFM[c.book];
-            const url = isLocalMh
-                ? `data/cmt-ko/${usfm}.json`
-                : `${HELLOAO}c/${encodeURIComponent(id)}/${usfm}/${c.chapter}.json`;
-
+            const url = `${HELLOAO}c/${encodeURIComponent(id)}/${USFM[c.book]}/${c.chapter}.json`;
             try {
                 let data = cmtCache.get(url);
                 if (!data) {
@@ -1316,20 +1271,10 @@
                     cmtCache.set(url, data);
                 }
                 if (token !== cmtToken) return;
-
-                if (isLocalMh) {
-                    const chapterData = normalizeLocalChapterData(data, c.chapter);
-                    if (!chapterData) {
-                        showCmtMessage(`이 주석에는 ${escapeHtml(c.ref)}에 대한 설명이 없습니다.<br><small>"이 장 전체 보기"를 눌러 보세요.</small>`);
-                        return;
-                    }
-                    renderCommentary(chapterData, id);
-                } else {
-                    renderCommentary(data, id);
-                }
+                renderCommentary(data, id);
             } catch (err) {
                 if (token !== cmtToken) return;
-                if (!isLocalMh && err && err.status === 404 && autoTried) {
+                if (err && err.status === 404 && autoTried) {
                     const nextC = cmtList.find(x => !autoTried.includes(x.id));
                     if (nextC) {
                         autoTried.push(nextC.id);
@@ -1338,11 +1283,7 @@
                     }
                 }
                 if (err && err.status === 404) {
-                    showCmtMessage(
-                        isLocalMh
-                            ? `${escapeHtml(c.ref)}에 해당하는 로컬 주석 파일(data/cmt-ko/${escapeHtml(usfm)}.json)이 없습니다.`
-                            : `이 주석은 ${escapeHtml(c.ref)} 부분을 다루지 않습니다.<br><small>다른 주석 탭을 눌러 보세요.</small>`
-                    );
+                    showCmtMessage(`이 주석은 ${escapeHtml(c.ref)} 부분을 다루지 않습니다.<br><small>다른 주석 탭을 눌러 보세요.</small>`);
                 } else {
                     showCmtMessage('주석을 불러오지 못했습니다.<br><small>인터넷 연결을 확인해 주세요.</small>', () => selectCommentary(id));
                 }
@@ -1603,7 +1544,7 @@
         const H_JUNG = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
         const H_JONG = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
         const V_COMBO = { 'ㅗㅏ':'ㅘ','ㅗㅐ':'ㅙ','ㅗㅣ':'ㅚ','ㅜㅓ':'ㅝ','ㅜㅔ':'ㅞ','ㅜㅣ':'ㅟ','ㅡㅣ':'ㅢ' };
-        const C_COMBO = { 'ㄱㅅ':'ㄳ','ㄴㅈ':'ㄵ','ㄴㅎ':'ㄶ','ㄹㄱ':'ㄺ','ㄹㅁ':'ㄻ','ㄹㅂ':'ㄼ','ㄹㅅ':'ㄹㅅ','ㄹㅌ':'ㄹㅌ','ㄹㅍ':'ㄹㅍ','ㄹㅎ':'ㅀ','ㅂㅅ':'ㅄ' };
+        const C_COMBO = { 'ㄱㅅ':'ㄳ','ㄴㅈ':'ㄵ','ㄴㅎ':'ㄶ','ㄹㄱ':'ㄺ','ㄹㅁ':'ㄻ','ㄹㅂ':'ㄼ','ㄹㅅ':'ㄽ','ㄹㅌ':'ㄾ','ㄹㅍ':'ㄿ','ㄹㅎ':'ㅀ','ㅂㅅ':'ㅄ' };
         const C_SPLIT = Object.fromEntries(Object.entries(C_COMBO).map(([k, v]) => [v, [k[0], k[1]]]));
         const isVowelJ = j => H_JUNG.includes(j);
 
