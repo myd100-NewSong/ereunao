@@ -741,19 +741,21 @@
         }
 
         // ==========================================
-        // 🎙️ MP3 스튜디오로 구절 넘겨서 새 탭 열기
+        // 🎙️ Make Audio Bible로 구절 넘겨서 새 탭 열기
         // ==========================================
         function createAudioByIndex(i) {
             const c = renderedCards[i];
             if (!c) return;
 
             const fullBook = BOOK_MAP[c.book] || c.book;
-            const targetUrl = `http://localhost:7860/?ver=${c.ver}&sb=${encodeURIComponent(fullBook)}&sc=${c.chapter}`;
-            
-            showToast(`🎙️ [${c.ref}] MP3 스튜디오로 이동합니다...`);
+            const refParam = (c.v1 && c.v2)
+                ? `${fullBook} ${c.chapter}:${c.v1}${c.v2 !== c.v1 ? '-' + c.v2 : ''}`
+                : `${fullBook} ${c.chapter}장`;
+            const targetUrl = `https://myd100-newsong.github.io/make-audio-bible/?custom_ref=${encodeURIComponent(refParam)}`;
+
+            showToast(`🎙️ [${c.ref}] Make Audio Bible로 이동합니다...`);
             window.open(targetUrl, '_blank');
         }
-
         // ==========================================
         // ✍️ 설교 원고 도우미로 구절 넘겨서 새 탭 열기
         // ==========================================
