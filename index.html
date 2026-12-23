@@ -743,17 +743,17 @@
         // ==========================================
         // 🎙️ Make Audio Bible로 구절 넘겨서 새 탭 열기
         // ==========================================
-        function createAudioByIndex(i) {
+       function createAudioByIndex(i) {
             const c = renderedCards[i];
             if (!c) return;
 
             const fullBook = BOOK_MAP[c.book] || c.book;
-            const refParam = (c.v1 && c.v2)
-                ? `${fullBook} ${c.chapter}:${c.v1}${c.v2 !== c.v1 ? '-' + c.v2 : ''}`
+            const refParam = (c.v1 && c.v2 && c.v1 !== c.v2)
+                ? `${fullBook} ${c.chapter}:${c.v1}-${c.v2}`
                 : `${fullBook} ${c.chapter}장`;
-            const targetUrl = `https://myd100-newsong.github.io/make-audio-bible/?custom_ref=${encodeURIComponent(refParam)}`;
+            const targetUrl = `https://myd100-newsong.github.io/bibletts/?custom_ref=${encodeURIComponent(refParam)}`;
 
-            showToast(`🎙️ [${c.ref}] Make Audio Bible로 이동합니다...`);
+            showToast(`🎙️ [${c.ref}] Bible TTS로 이동합니다...`);
             window.open(targetUrl, '_blank');
         }
         // ==========================================
