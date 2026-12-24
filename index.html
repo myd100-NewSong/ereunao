@@ -676,6 +676,7 @@
             </div>
             <div class="cmt-foot">
                 <button type="button" class="cmt-foot-btn" onclick="copyCurrentNote()">📋 복사</button>
+                <button type="button" class="cmt-foot-btn" onclick="downloadCurrentNoteTxt()">📄 .txt 저장</button>
                 <button type="button" class="cmt-foot-btn note-save" onclick="saveCurrentNote()">저장하기</button>
             </div>
         </div>
@@ -973,6 +974,35 @@
             if (!sections.length) { showToast('복사할 내용이 없습니다.'); return; }
             const text = `📝 ${activeNoteRef} 묵상노트\n\n` + sections.map(([h, v]) => `${h}\n${v.trim()}`).join('\n\n');
             copyPlainText(text, '✅ 묵상노트 전체가 복사되었습니다!');
+        }
+
+        function downloadCurrentNoteTxt() {
+            draftNote[activeNoteStep] = noteTextarea.value;
+            const sections = [
+                ['[관찰]', draftNote.obs],
+                ['[해석]', draftNote.interp],
+                ['[연구]', draftNote.study],
+                ['[묵상]', draftNote.medit]
+            ].filter(([, v]) => v && v.trim());
+            if (!sections.length) { showToast('저장할 내용이 없습니다.'); return; }
+
+            const now = new Date();
+            const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            const header = `${activeNoteRef} 묵상노트 (${dateStr})\n` + '='.repeat(32) + '\n\n';
+            const body = sections.map(([h, v]) => `${h}\n${v.trim()}`).join('\n\n' + '-'.repeat(24) + '\n\n');
+            const content = header + body + '\n';
+
+            const safeRef = (activeNoteRef || '묵상노트').replace(/[:\\/*?"<>|]/g, '_').replace(/\s+/g, '');
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${safeRef}_묵상노트_${dateStr}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(`📄 [${safeRef}] .txt 파일 저장 완료!`);
         }
 
         function closeNoteSheet() {
